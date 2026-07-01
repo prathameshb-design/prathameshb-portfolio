@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Chef — UX Case Study · Prathamesh Bhutada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --f:#1A3D1F;--e:#2A6830;--s:#4A7A4E;--m:#A8C9AA;--fo:#E8F2E9;
+  --cr:#F9F6F0;--pa:#F2EDE3;--wh:#FFFFFF;--in:#1C1C1A;--st:#5C5C54;
+  --as:#9C9C90;--li:#E8E5DE;--go:#C49A2A;--ru:#C45C2A;
+  --ser:'Cormorant Garamond',serif;--san:'Outfit',sans-serif;--mon:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--san);background:var(--cr);color:var(--in);overflow-x:hidden;font-size:16px;line-height:1.6;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(249,246,240,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--li);padding:0 60px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:var(--ser);font-size:17px;font-weight:500;color:var(--f);text-decoration:none;}
+.nav-right{display:flex;align-items:center;gap:28px;}
+.nav-link{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--st);text-decoration:none;transition:color .2s;}
+.nav-link:hover{color:var(--e);}
+.nav-cta{font-size:12px;font-weight:600;padding:8px 18px;border-radius:40px;background:var(--f);color:var(--cr);text-decoration:none;transition:background .2s;}
+.nav-cta:hover{background:var(--e);}
+.progress-bar{position:fixed;top:60px;left:0;height:2px;background:var(--m);z-index:99;width:0%;transition:width .1s linear;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:60px;}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px 80px;}
+.hero-r{background:var(--f);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-r-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,#2A6830 0%,#1A3D1F 55%,#0D2010 100%);}
+.hero-r-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;}
+.hero-r-inner{position:relative;z-index:2;padding:60px 48px;}
+.h-eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.h-eyebrow::before{content:'';width:28px;height:1px;background:var(--m);}
+.h-title{font-family:var(--ser);font-size:clamp(52px,5.5vw,80px);font-weight:300;line-height:1.02;color:var(--f);margin-bottom:10px;}
+.h-title em{font-style:italic;color:var(--e);}
+.h-sub{font-size:16px;font-weight:300;line-height:1.75;color:var(--st);max-width:420px;margin-bottom:40px;}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--li);border-radius:14px;overflow:hidden;max-width:380px;}
+.meta-cell{padding:15px 18px;border-right:1px solid var(--li);border-bottom:1px solid var(--li);}
+.meta-cell:nth-child(2n){border-right:none;}.meta-cell:nth-last-child(-n+2){border-bottom:none;}
+.meta-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--as);margin-bottom:4px;}
+.meta-v{font-size:13px;font-weight:500;color:var(--in);}
+.h-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px;}
+.pill{font-size:11px;font-weight:500;padding:5px 13px;border-radius:40px;border:1px solid var(--m);color:var(--e);background:var(--fo);}
+
+/* SCREENS */
+.float-screens{display:flex;gap:14px;align-items:flex-end;}
+.fs{width:130px;height:240px;border-radius:22px;background:var(--cr);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,.08);}
+.fs:nth-child(2){margin-top:-30px;}.fs:nth-child(3){margin-top:-10px;}
+.fs-hdr{height:38px;background:var(--e);display:flex;align-items:center;padding:0 10px;gap:5px;}
+.fs-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4);}
+.fs-dot.g{background:#a8e6a3;}
+.fs-body{padding:10px;}
+.fs-ttl{font-size:8px;font-weight:700;color:var(--f);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+.fs-chip{display:inline-block;font-size:7px;font-weight:600;padding:2px 6px;border-radius:20px;margin:0 2px 4px 0;text-transform:uppercase;}
+.fs-chip.g{background:#d0f0d3;color:#1a3d1f;}.fs-chip.a{background:#f5e4c0;color:#7a4d0a;}
+.fs-card{background:var(--wh);border-radius:7px;padding:6px 7px;margin-bottom:5px;display:flex;gap:6px;align-items:center;border:.5px solid var(--li);}
+.fs-food{font-size:13px;flex-shrink:0;}
+.fs-fn{font-size:7px;font-weight:600;color:var(--f);}
+.fs-fc{font-size:6.5px;color:var(--as);}
+.fs-fp{font-size:7.5px;font-weight:600;color:var(--e);margin-left:auto;align-self:flex-start;}
+.fs-nav{height:32px;background:var(--wh);border-top:.5px solid var(--li);display:flex;align-items:center;justify-content:space-around;font-size:12px;}
+
+/* SECTIONS */
+section{padding:96px 80px;}
+section:nth-child(even){background:var(--pa);}
+.kicker{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--e);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.kicker span{display:inline-block;width:28px;height:1px;background:var(--m);}
+.sec-hl{font-family:var(--ser);font-size:clamp(34px,3.5vw,50px);font-weight:400;line-height:1.08;color:var(--f);margin-bottom:20px;}
+.sec-hl em{font-style:italic;}
+.sec-body{font-size:15px;line-height:1.8;color:var(--st);max-width:640px;}
+.sec-body strong{color:var(--in);font-weight:500;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.four-col{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;}
+.mt24{margin-top:24px;}.mt32{margin-top:32px;}.mt40{margin-top:40px;}.mt48{margin-top:48px;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.stat-box{padding:28px 24px;background:var(--cr);}
+.stat-box:first-child{border-radius:12px 0 0 0;}.stat-box:nth-child(2){border-radius:0 12px 0 0;}
+.stat-box:nth-child(3){border-radius:0 0 0 12px;}.stat-box:nth-child(4){border-radius:0 0 12px 0;}
+.stat-box:nth-child(5){grid-column:1/3;border-radius:0 0 12px 12px;background:var(--fo);}
+.stat-num{font-family:var(--ser);font-size:48px;font-weight:300;line-height:1;color:var(--e);margin-bottom:8px;}
+.stat-lbl{font-size:13px;line-height:1.5;color:var(--st);max-width:200px;}
+
+/* HMW */
+.hmw{background:var(--f);border-radius:16px;padding:40px 44px;margin-top:48px;position:relative;overflow:hidden;}
+.hmw::before{content:'"';position:absolute;top:-20px;left:24px;font-family:var(--ser);font-size:200px;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;}
+.hmw-l{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:14px;}
+.hmw-t{font-family:var(--ser);font-size:clamp(20px,2.2vw,28px);font-weight:300;line-height:1.42;color:var(--wh);font-style:italic;}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin-top:32px;border-radius:12px;border:1px solid var(--li);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--f);}
+thead th{padding:13px 16px;text-align:left;font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--m);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--li);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover td{background:var(--fo);}
+tbody td{padding:13px 16px;color:var(--st);line-height:1.5;vertical-align:top;}
+td strong{color:var(--in);font-weight:500;}
+.td-g{color:var(--e)!important;font-weight:600;}.td-r{color:var(--ru)!important;}.td-y{color:var(--go)!important;}
+.gc-row td{background:var(--fo)!important;color:var(--f)!important;font-weight:500;}
+.gc-row td:first-child{border-left:3px solid var(--e);}
+
+/* INSIGHT CARDS */
+.insight-card{padding:26px 22px;border-radius:20px;background:var(--cr);border:1px solid var(--li);position:relative;transition:transform .25s,box-shadow .25s;}
+.insight-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,61,31,.08);}
+.ic-num{font-family:var(--ser);font-size:60px;font-weight:300;line-height:1;color:var(--fo);position:absolute;top:10px;right:16px;pointer-events:none;}
+.ic-icon{font-size:26px;margin-bottom:12px;}
+.ic-title{font-size:14px;font-weight:600;color:var(--f);margin-bottom:7px;}
+.ic-body{font-size:13px;line-height:1.65;color:var(--st);}
+.ic-q{margin-top:12px;padding:10px 13px;background:var(--fo);border-radius:8px;border-left:3px solid var(--e);font-size:12px;font-style:italic;color:var(--e);line-height:1.5;}
+
+/* QUOTE BLOCK */
+.qblock{padding:20px 24px;border-radius:12px;background:var(--fo);border-left:4px solid var(--e);margin:16px 0;}
+.qblock-text{font-family:var(--ser);font-size:17px;font-style:italic;color:var(--f);line-height:1.55;margin-bottom:8px;}
+.qblock-who{font-size:12px;color:var(--as);}
+
+/* AFFINITY */
+.aff-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:32px;}
+.aff-card{padding:24px 20px;background:var(--cr);}
+.aff-card:nth-child(1){border-radius:12px 0 0 0;}.aff-card:nth-child(3){border-radius:0 12px 0 0;}
+.aff-card:nth-child(4){border-radius:0 0 0 12px;}.aff-card:nth-child(6){border-radius:0 0 12px 0;}
+.aff-bar-wrap{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.aff-bar{height:4px;border-radius:2px;background:var(--e);flex-shrink:0;}
+.aff-obs{font-size:10px;color:var(--as);font-weight:500;}
+.aff-theme{font-size:14px;font-weight:600;color:var(--f);margin-bottom:6px;}
+.aff-pattern{font-size:12px;color:var(--st);line-height:1.55;margin-bottom:10px;}
+.aff-impl{font-size:12px;color:var(--e);background:var(--fo);padding:8px 11px;border-radius:7px;line-height:1.5;}
+.aff-impl::before{content:'→  ';}
+
+/* JOURNEY MAP */
+.j-table{width:100%;border-collapse:collapse;font-size:12px;}
+.j-table th{background:var(--f);color:var(--m);padding:11px 14px;text-align:left;font-size:10px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;}
+.j-table th:first-child{border-radius:12px 0 0 0;}.j-table th:last-child{border-radius:0 12px 0 0;}
+.j-table td{padding:14px;border-bottom:1px solid var(--li);vertical-align:top;line-height:1.5;color:var(--st);}
+.j-table tbody tr:last-child td{border-bottom:none;}
+.j-table tbody tr:hover td{background:var(--fo);}
+.j-stage{font-weight:600;color:var(--f);white-space:nowrap;}
+.j-feel{font-weight:600;border-radius:6px;padding:8px 10px!important;text-align:center;white-space:nowrap;}
+.f-res{background:#f5f5f5;color:var(--st);}
+.f-fru{background:#fff0e6;color:#b54a00;}
+.f-unc{background:#fff8e6;color:#8a6400;}
+.f-ann{background:#ffe6e6;color:#990000;}
+.f-def{background:#ffe6e6;color:#990000;}
+.j-opp{color:var(--e)!important;font-size:11px;}
+
+/* JTBD */
+.jtbd-card{border-radius:16px;overflow:hidden;border:1px solid var(--li);}
+.jtbd-hdr{padding:24px 28px;background:var(--f);}
+.jtbd-name{font-size:13px;font-weight:600;color:var(--m);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
+.jtbd-job{font-family:var(--ser);font-size:18px;font-style:italic;color:var(--wh);line-height:1.45;}
+.jtbd-body{padding:24px 28px;background:var(--cr);}
+.jtbd-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--as);margin-bottom:8px;margin-top:18px;}
+.jtbd-lbl:first-child{margin-top:0;}
+.jtbd-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px;font-size:13px;color:var(--st);line-height:1.5;}
+.jdot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.jdot.g{background:var(--e);}.jdot.r{background:var(--ru);}.jdot.b{background:#4A90D9;}
+
+/* PAIN MATRIX */
+.p-badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:600;}
+.p0{background:#fde8e8;color:#8c2424;}
+.p1{background:#fff8e6;color:#8a5a00;}
+.p2{background:var(--fo);color:var(--s);}
+.freq-hi{font-weight:600;color:var(--e);}
+.freq-md{font-weight:500;color:var(--go);}
+
+/* EMPATHY MAP */
+.em-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:32px;}
+.em-q{padding:28px 24px;}
+.em-q:nth-child(1){background:var(--fo);border-radius:12px 0 0 0;}
+.em-q:nth-child(2){background:#f0f7ff;border-radius:0 12px 0 0;}
+.em-q:nth-child(3){background:#f5fff5;border-radius:0 0 0 12px;}
+.em-q:nth-child(4){background:#fff5f5;border-radius:0 0 12px 0;}
+.em-ql{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;padding:4px 0;border-bottom:2px solid rgba(0,0,0,.06);}
+.em-ql.s{color:var(--e);}.em-ql.t{color:#2060a0;}.em-ql.d{color:#1a5e1a;}.em-ql.f{color:#8c2424;}
+.em-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:13px;color:var(--st);line-height:1.5;}
+
+/* INSIGHT BANNER */
+.ins-banner{background:var(--f);border-radius:12px;padding:22px 26px;margin-top:32px;}
+.ins-banner-l{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:8px;}
+.ins-banner-t{font-size:15px;line-height:1.65;color:rgba(255,255,255,.82);}
+
+/* PERSONA CARDS */
+.pc{border-radius:16px;overflow:hidden;border:1px solid var(--li);}
+.pc-top{padding:26px 26px 0;display:flex;gap:14px;align-items:flex-start;}
+.pc-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ser);font-size:17px;font-weight:500;flex-shrink:0;}
+.pc-name{font-size:16px;font-weight:600;color:var(--f);margin-bottom:3px;}
+.pc-role{font-size:12px;color:var(--as);}
+.pc-tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 10px;border-radius:20px;margin-top:5px;}
+.pc-body{padding:20px 26px;}
+.pc-q{font-family:var(--ser);font-size:16px;font-style:italic;color:var(--f);line-height:1.55;padding:14px 18px;background:var(--fo);border-radius:9px;margin-bottom:16px;}
+.pc-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--as);margin-bottom:9px;margin-top:14px;}
+.pc-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px;font-size:13px;color:var(--st);line-height:1.5;}
+.dot-r{width:5px;height:5px;border-radius:50%;background:var(--ru);flex-shrink:0;margin-top:7px;}
+.dot-g{width:5px;height:5px;border-radius:50%;background:var(--e);flex-shrink:0;margin-top:7px;}
+
+/* PILLAR CARDS */
+.pillar{padding:32px 26px;border-radius:16px;border:1px solid var(--li);background:var(--cr);position:relative;overflow:hidden;}
+.pillar-n{font-family:var(--ser);font-size:80px;font-weight:300;line-height:1;position:absolute;top:4px;right:18px;color:var(--fo);pointer-events:none;}
+.pillar-icon{font-size:30px;margin-bottom:14px;}
+.pillar-name{font-size:16px;font-weight:600;color:var(--f);margin-bottom:8px;}
+.pillar-desc{font-size:13px;line-height:1.65;color:var(--st);}
+
+/* PROCESS TIMELINE */
+.timeline{position:relative;margin-top:48px;padding-left:72px;}
+.timeline::before{content:'';position:absolute;left:25px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--m),transparent);}
+.tl-step{position:relative;margin-bottom:48px;}
+.tl-step:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-72px;width:50px;height:50px;border-radius:50%;background:var(--f);color:var(--m);display:flex;align-items:center;justify-content:center;font-family:var(--ser);font-size:18px;font-weight:500;border:3px solid var(--cr);z-index:1;}
+.tl-week{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--as);margin-bottom:5px;}
+.tl-title{font-size:17px;font-weight:600;color:var(--f);margin-bottom:8px;}
+.tl-body{font-size:14px;line-height:1.75;color:var(--st);margin-bottom:12px;}
+.tl-dec{display:flex;align-items:flex-start;gap:8px;background:var(--fo);border-radius:9px;padding:12px 14px;font-size:13px;color:var(--e);line-height:1.5;}
+.tl-dec::before{content:'→';font-weight:600;flex-shrink:0;}
+.tl-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.tl-chip{font-size:11px;font-weight:500;padding:3px 11px;border-radius:20px;background:var(--fo);color:var(--e);border:1px solid var(--m);}
+
+/* ITERATIONS */
+.iter-lbl{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.iter-lbl.bef{color:var(--ru);}.iter-lbl.aft{color:var(--e);}
+.iter-card{padding:18px 22px;border-radius:12px;font-size:14px;line-height:1.65;color:var(--st);}
+.iter-card.bef{background:#fff5f5;border-left:3px solid var(--ru);}
+.iter-card.aft{background:var(--fo);border-left:3px solid var(--e);}
+.iter-card strong{color:var(--in);font-weight:500;}
+.iter-arrow{text-align:center;font-size:22px;color:var(--as);padding:8px 0;}
+.iter-result{display:inline-flex;align-items:center;background:var(--fo);border:1px solid var(--m);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--e);margin-top:10px;}
+
+/* METRICS SECTION */
+.metrics-dark{background:var(--f)!important;padding:80px!important;}
+.metrics-dark .kicker{color:var(--m);}
+.metrics-dark .kicker span{background:var(--m);}
+.metrics-dark .sec-hl{color:var(--wh);}
+.metrics-dark .sec-body{color:rgba(255,255,255,.6);}
+.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:40px;}
+.metric-card{background:rgba(255,255,255,.05);padding:32px 20px;text-align:center;border:1px solid rgba(255,255,255,.06);transition:transform .25s,background .25s;}
+.metric-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);}
+.metric-card:first-child{border-radius:12px 0 0 12px;}.metric-card:last-child{border-radius:0 12px 12px 0;}
+.metric-num{font-family:var(--ser);font-size:48px;font-weight:300;line-height:1;color:var(--m);margin-bottom:10px;}
+.metric-lbl{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5;}
+
+/* LEARNINGS */
+.learning{padding:24px 0;border-bottom:1px solid var(--li);display:grid;grid-template-columns:32px 1fr;gap:22px;}
+.learning:last-child{border-bottom:none;}
+.l-num{font-family:var(--ser);font-size:28px;font-weight:300;color:var(--m);line-height:1;}
+.l-title{font-size:15px;font-weight:600;color:var(--f);margin-bottom:6px;}
+.l-body{font-size:14px;line-height:1.72;color:var(--st);}
+
+/* FOOTER */
+footer{background:var(--in);padding:60px 80px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+.ft-brand{font-family:var(--ser);font-size:28px;font-weight:300;color:var(--wh);}
+.ft-brand span{color:var(--m);}
+.ft-sub{font-size:12px;color:rgba(255,255,255,.35);margin-top:5px;}
+.ft-cta{font-size:13px;font-weight:500;background:var(--e);color:var(--wh);padding:11px 26px;border-radius:40px;text-decoration:none;}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}.d5{transition-delay:.40s;}
+
+/* INTERVIEW Q CARDS */
+.q-card{background:var(--cr);border:1px solid var(--li);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;}
+.q-num{font-size:13px;font-weight:700;color:var(--m);flex-shrink:0;font-family:var(--mon);}
+.q-text{font-size:13px;color:var(--st);line-height:1.5;}
+
+/* MOCKUP GRID STYLES */
+.mockup-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+.case-study-image{width:100%;height:auto;border-radius:12px;border:1px solid var(--li);box-shadow:0 12px 32px rgba(0,0,0,.05);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 24px;}.nav-link{display:none;}
+  .hero{grid-template-columns:1fr;}.hero-l{padding:60px 24px 48px;}.hero-r{min-height:360px;}
+  section,footer,.metrics-dark{padding:64px 24px!important;}
+  .two-col,.three-col,.four-col{grid-template-columns:1fr;}
+  .metric-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .metric-card:first-child,.metric-card:last-child{border-radius:12px;}
+  .em-grid{grid-template-columns:1fr;}
+  .em-q:nth-child(1){border-radius:12px 12px 0 0;}.em-q:nth-child(4){border-radius:0 0 12px 12px;}
+  .aff-grid{grid-template-columns:1fr 1fr;}
+  .mockup-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="prog"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Prathamesh Bhutada</a>
+  <div class="nav-right">
+    <a href="#research" class="nav-link">Research</a>
+    <a href="#process" class="nav-link">Process</a>
+    <a href="#outcomes" class="nav-link">Outcomes</a>
+    <a href="mailto:prathameshbhutada.design@gmail.com" class="nav-cta">Let's Talk &#8594;</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding:0;">
+  <div class="hero-l">
+    <div class="h-eyebrow">UX / UI Case Study &nbsp;&#183;&nbsp; 2024</div>
+    <h1 class="h-title">Green<br><em>Chef</em></h1>
+    <p class="h-sub">Redesigning food discovery for India&#8217;s health-conscious users &#8212; merging delivery and dining into a single, personalized, language-first experience.</p>
+    <div class="meta-grid">
+      <div class="meta-cell"><div class="meta-l">Role</div><div class="meta-v">UX/UI Designer (Solo)</div></div>
+      <div class="meta-cell"><div class="meta-l">Tools</div><div class="meta-v">Figma &#183; FigJam &#183; Maze</div></div>
+      <div class="meta-cell"><div class="meta-l">Duration</div><div class="meta-v">4 Weeks &#183; May 2024</div></div>
+      <div class="meta-cell"><div class="meta-l">Platform</div><div class="meta-v">iOS &amp; Android</div></div>
+    </div>
+    <div class="h-pills">
+      <span class="pill">UX Research</span><span class="pill">UI Design</span><span class="pill">Usability Testing</span>
+      <span class="pill">India Market</span><span class="pill">Design Systems</span><span class="pill">JTBD</span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-bg"></div><div class="hero-r-grid"></div>
+    <div class="hero-r-inner">
+      <div class="float-screens">
+        <div class="fs">
+          <div class="fs-hdr"><div class="fs-dot g"></div><div class="fs-dot"></div></div>
+          <div class="fs-body">
+            <div class="fs-ttl">Keto Mode &#183; On</div>
+            <span class="fs-chip g">Keto &#10003;</span><span class="fs-chip a">Jain</span>
+            <div style="height:6px;"></div>
+            <div class="fs-card"><div class="fs-food">&#129361;</div><div><div class="fs-fn">Buddha Bowl</div><div class="fs-fc">420kcal &#183; 28g P</div></div><div class="fs-fp">&#8377;249</div></div>
+            <div class="fs-card"><div class="fs-food">&#129348;</div><div><div class="fs-fn">Avocado Toast</div><div class="fs-fc">310kcal &#183; 18g P</div></div><div class="fs-fp">&#8377;189</div></div>
+            <div class="fs-card"><div class="fs-food">&#129424;</div><div><div class="fs-fn">Salmon Bowl</div><div class="fs-fc">520kcal &#183; 42g P</div></div><div class="fs-fp">&#8377;329</div></div>
+          </div>
+          <div class="fs-nav">&#127968; &#128269; &#128722; &#128100;</div>
+        </div>
+        <div class="fs" style="background:#1A3D1F;">
+          <div style="height:34px;"></div>
+          <div style="padding:12px 12px 8px;font-size:8px;font-weight:700;color:rgba(168,201,170,.8);letter-spacing:.08em;text-transform:uppercase;">Choose Language</div>
+          <div style="padding:0 10px;display:flex;flex-direction:column;gap:5px;">
+            <div style="background:#2A6830;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:700;color:#fff;">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</span><span style="font-size:8px;background:rgba(255,255,255,.15);padding:1px 5px;border-radius:3px;color:#a8c9aa;">&#10003;</span></div>
+            <div style="background:rgba(255,255,255,.07);border-radius:7px;padding:8px 10px;"><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.65);">English</span></div>
+            <div style="background:rgba(255,255,255,.07);border-radius:7px;padding:8px 10px;"><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.65);">&#2350;&#2352;&#2366;&#2336;&#2368;</span></div>
+            <div style="background:rgba(255,255,255,.07);border-radius:7px;padding:8px 10px;"><span style="font-size:12px;font-weight:600;color:rgba(255,255,255,.65);">&#2980;&#2990;&#3007;&#2996;&#3021;</span></div>
+          </div>
+          <div style="margin:10px;background:rgba(45,110,52,.9);border-radius:8px;padding:9px;text-align:center;"><span style="font-size:10px;font-weight:600;color:#fff;">Continue &#8594;</span></div>
+        </div>
+        <div class="fs">
+          <div class="fs-hdr"><div class="fs-dot g"></div><div class="fs-dot"></div></div>
+          <div class="fs-body">
+            <div class="fs-ttl">Near You &#183; Dine In</div>
+            <div style="display:flex;border-radius:6px;overflow:hidden;margin-bottom:8px;border:1px solid #e8e5de;">
+              <div style="flex:1;background:#1A3D1F;padding:5px;text-align:center;font-size:7px;font-weight:600;color:#fff;text-transform:uppercase;">Order</div>
+              <div style="flex:1;padding:5px;text-align:center;font-size:7px;font-weight:600;color:#5C5C54;text-transform:uppercase;">Dine In</div>
+            </div>
+            <div class="fs-card"><div class="fs-food">&#127807;</div><div><div class="fs-fn">The Green Table</div><div class="fs-fc">0.4 km &#183; Keto</div></div><div style="font-size:7px;background:#e8f5e4;color:#2d6e34;padding:2px 5px;border-radius:4px;font-weight:600;align-self:flex-start;">Book</div></div>
+            <div class="fs-card"><div class="fs-food">&#127807;</div><div><div class="fs-fn">Herbivore Kitchen</div><div class="fs-fc">1.1 km &#183; Vegan</div></div><div style="font-size:7px;background:#e8f5e4;color:#2d6e34;padding:2px 5px;border-radius:4px;font-weight:600;align-self:flex-start;">Book</div></div>
+          </div>
+          <div class="fs-nav">&#127968; &#128269; &#128197; &#128100;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="two-col">
+    <div>
+      <div class="kicker reveal"><span></span>01 &#8212; Problem Statement</div>
+      <h2 class="sec-hl reveal">The paradox of choice is killing <em>user sessions</em></h2>
+      <p class="sec-body reveal">India&#8217;s food delivery market is built around one idea: show every restaurant, let the user figure out what they want. For health-conscious users this means navigating hundreds of options before finding a single meal that fits their needs. Every session starts with manual filtering. Every session costs cognitive energy.</p>
+      <p class="sec-body reveal mt24">Two deeper problems compound this. The market is multilingual &#8212; Swiggy and Zomato operate in English by default, a systemic barrier for hundreds of millions comfortable only in regional languages. And no single app handles both delivery <em>and</em> dine-in, forcing users to switch platforms entirely.</p>
+    </div>
+    <div>
+      <div class="stat-grid reveal">
+        <div class="stat-box"><div class="stat-num">4.2<span style="font-size:22px;">min</span></div><div class="stat-lbl">Average time-to-order on competitor apps in observed sessions</div></div>
+        <div class="stat-box"><div class="stat-num">6<span style="font-size:22px;">/8</span></div><div class="stat-lbl">Users resetting dietary filters at the start of every session</div></div>
+        <div class="stat-box"><div class="stat-num">3<span style="font-size:22px;">/3</span></div><div class="stat-lbl">Semi-urban users who misread English dish descriptions and ordered wrong</div></div>
+        <div class="stat-box"><div class="stat-num">5<span style="font-size:22px;">/8</span></div><div class="stat-lbl">Users maintaining 2+ separate apps for delivery vs. dine-in</div></div>
+        <div class="stat-box"><div class="stat-num">90<span style="font-size:22px;">sec</span></div><div class="stat-lbl">Maximum browse time before session abandonment without a relevant result</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hmw reveal mt48">
+    <div class="hmw-l">How Might We</div>
+    <div class="hmw-t">&#8220;How might we build a food platform where dietary preferences and language aren&#8217;t filters applied after the fact &#8212; but the foundation every screen is built on?&#8221;</div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="kicker reveal"><span></span>02 &#8212; Research Methodology</div>
+  <h2 class="sec-hl reveal">Why these methods,<br><em>in this order</em></h2>
+  <p class="sec-body reveal">Before choosing methods, I mapped what I knew vs. what I needed to know. I had market data on India&#8217;s food delivery growth but no direct evidence of how real health-conscious users experienced current apps. The plan was designed to move from broad discovery to specific validation.</p>
+  <div class="mt48 reveal">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:18px;">Research Questions</h3>
+    <div class="three-col">
+      <div class="insight-card"><div class="ic-icon">&#128269;</div><div class="ic-title">Core friction points</div><div class="ic-body">What friction do health-conscious users face when ordering on existing apps?</div></div>
+      <div class="insight-card"><div class="ic-icon">&#127760;</div><div class="ic-title">Language impact</div><div class="ic-body">How do language barriers affect food ordering confidence and accuracy?</div></div>
+      <div class="insight-card"><div class="ic-icon">&#129504;</div><div class="ic-title">Mental models</div><div class="ic-body">Do users navigate by diet, cuisine, restaurant, or dish?</div></div>
+      <div class="insight-card"><div class="ic-icon">&#9203;</div><div class="ic-title">Abandonment triggers</div><div class="ic-body">When and why do users abandon food app sessions before ordering?</div></div>
+      <div class="insight-card"><div class="ic-icon">&#128241;</div><div class="ic-title">Delivery vs. dine-in</div><div class="ic-body">How do users handle the delivery vs. dine-in decision across apps?</div></div>
+      <div class="insight-card"><div class="ic-icon">&#9989;</div><div class="ic-title">Trust in labels</div><div class="ic-body">How much do users trust dietary labels like &#8220;keto-friendly&#8221; on menus?</div></div>
+    </div>
+  </div>
+  <div class="mt48 reveal">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:4px;">Methods Used</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Why This Method</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Secondary Research</strong></td><td>Market sizing, competitor landscape, India food-tech data before talking to users</td><td>5 competitor profiles, market framing</td></tr>
+          <tr><td><strong>User Interviews (n=8)</strong></td><td>Open-ended, task-based &#8212; highest signal for uncovering unexpected pain points and mental models</td><td>Verbatim quotes, 40+ raw observations</td></tr>
+          <tr><td><strong>5-Second Test (n=4)</strong></td><td>Low-cost way to test 3 IA hypotheses before investing in high-fidelity design</td><td>IA structure decision locked in Week 1</td></tr>
+          <tr><td><strong>Open Card Sort (n=6)</strong></td><td>Validated whether users naturally group food by diet, cuisine, or restaurant type</td><td>Lifestyle-first taxonomy confirmed</td></tr>
+          <tr><td><strong>Competitive Benchmark</strong></td><td>Systematic feature audit of 4 apps against 6 criteria &#8212; revealed the gap Green Chef fills</td><td>Benchmark matrix, opportunity map</td></tr>
+          <tr><td><strong>Usability Testing (n=5)</strong></td><td>Moderated, task-based. Think-aloud protocol. Measures completion, errors, time-on-task</td><td>2 critical failures found and iterated</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mt48 reveal">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:16px;">Participant Recruitment Criteria</h3>
+    <p class="sec-body" style="margin-bottom:24px;">Deliberately recruited across two segments to reflect the full diversity of India&#8217;s smartphone user base &#8212; not just urban, English-fluent professionals.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Segment</th><th>Urban Professionals (n=5)</th><th>Semi-Urban Users (n=3)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Location</strong></td><td>Mumbai, Pune</td><td>Nagpur, Nashik</td></tr>
+          <tr><td><strong>Age Range</strong></td><td>24&#8211;34 years</td><td>38&#8211;52 years</td></tr>
+          <tr><td><strong>Diet Context</strong></td><td>Active dietary restriction (keto, vegan, high-protein)</td><td>Traditional preferences, allergy or health-driven</td></tr>
+          <tr><td><strong>App Usage</strong></td><td>Daily/weekly Swiggy or Zomato users</td><td>Weekly users; occasional ordering errors reported</td></tr>
+          <tr><td><strong>Language</strong></td><td>English-primary; aware of Hindi/Marathi</td><td>Hindi or Marathi primary; English functional</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>03 &#8212; User Interviews</div>
+  <h2 class="sec-hl reveal">What users <em>actually said</em></h2>
+  <p class="sec-body reveal">Each interview ran 30&#8211;40 minutes. Structure: (1) 10 min context-setting; (2) 15 min task-based observation &#8212; find a specific meal on Swiggy while thinking aloud; (3) 10 min retrospective &#8212; open questions on frustrations, workarounds, and ideal scenarios.</p>
+  <div class="mt40 reveal">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:16px;">Interview Guide &#8212; Core Questions</h3>
+    <div class="two-col" style="gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="q-card"><span class="q-num">Q1</span><span class="q-text">Walk me through your last food delivery order. What went well? What frustrated you?</span></div>
+        <div class="q-card"><span class="q-num">Q2</span><span class="q-text">How do you typically start browsing &#8212; restaurant in mind, a dish, or a category?</span></div>
+        <div class="q-card"><span class="q-num">Q3</span><span class="q-text">Do you have dietary preferences or restrictions? How do you handle those in the app?</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="q-card"><span class="q-num">Q4</span><span class="q-text">Have you ever received something different from what you expected? What happened?</span></div>
+        <div class="q-card"><span class="q-num">Q5</span><span class="q-text">If you wanted to eat at a restaurant tonight &#8212; not order delivery &#8212; which app would you use? Why?</span></div>
+        <div class="q-card"><span class="q-num">Q6</span><span class="q-text">Imagine the perfect food app for you. What would it do that current apps don&#8217;t?</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mt48">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:24px;">Key Findings by Theme</h3>
+    <div class="four-col">
+      <div class="insight-card reveal d1"><div class="ic-num">01</div><div class="ic-icon">&#128260;</div><div class="ic-title">Filter Fatigue &#8212; 6/8</div><div class="ic-body">Filters are session-level settings, not user-level preferences. A compounding daily cognitive tax for users on strict diets.</div><div class="ic-q">&#8220;Every single lunch I&#8217;m starting from scratch, applying the same filters.&#8221; &#8212; Arjun, 28</div></div>
+      <div class="insight-card reveal d2"><div class="ic-num">02</div><div class="ic-icon">&#127760;</div><div class="ic-title">Language Barrier &#8212; 3/3</div><div class="ic-body">All 3 semi-urban participants had wrong-order experiences due to English culinary terminology. Not literacy &#8212; vocabulary.</div><div class="ic-q">&#8220;Glazed chicken &#8212; I thought it was clay-pot style. It came very sweet.&#8221; &#8212; Priya, 44</div></div>
+      <div class="insight-card reveal d3"><div class="ic-num">03</div><div class="ic-icon">&#128241;</div><div class="ic-title">App-Switching &#8212; 5/8</div><div class="ic-body">Swiggy for delivery, Dineout for reservations &#8212; all 5 found this frustrating and would consolidate immediately.</div><div class="ic-q">&#8220;I want to decide: order now or go tonight. One app should handle that.&#8221; &#8212; Rohit, 26</div></div>
+      <div class="insight-card reveal d4"><div class="ic-num">04</div><div class="ic-icon">&#9888;&#65039;</div><div class="ic-title">Trust Deficit &#8212; 4/8</div><div class="ic-body">Users distrust &#8216;keto-friendly&#8217; labels &#8212; restaurants self-label with no standardized criteria. Users cross-check on Google.</div><div class="ic-q">&#8220;Even when I find a keto dish I Google it to check. I don&#8217;t trust the label.&#8221; &#8212; Kavita, 29</div></div>
+    </div>
+  </div>
+  <div class="mt48 reveal">
+    <h3 style="font-size:18px;font-weight:600;color:var(--f);margin-bottom:20px;">Direct User Quotes</h3>
+    <div class="two-col" style="gap:16px;">
+      <div>
+        <div class="qblock"><div class="qblock-text">&#8220;I&#8217;ve been strict keto for two years. The app has no idea. Every single lunch I&#8217;m starting from scratch, applying the same filters. If I&#8217;m in a hurry I sometimes just skip it and order something I&#8217;ll regret.&#8221;</div><div class="qblock-who">Arjun, 28 &#8212; Product Manager, Mumbai</div></div>
+        <div class="qblock"><div class="qblock-text">&#8220;There is no option for Marathi. I use English but sometimes I read something wrong. I wish it was in my language. It would make me much more confident.&#8221;</div><div class="qblock-who">Suresh, 48 &#8212; Business Owner, Nashik</div></div>
+      </div>
+      <div>
+        <div class="qblock"><div class="qblock-text">&#8220;I look at a restaurant on Swiggy, I like it, but now I want to go there. I have to open another app, search for the same place, and book. Why can&#8217;t the delivery app just let me book?&#8221;</div><div class="qblock-who">Rohit, 26 &#8212; Software Engineer, Pune</div></div>
+        <div class="qblock"><div class="qblock-text">&#8220;I have a gluten intolerance. I filter every time. Sometimes I forget and have to search through everything manually. It wastes so much time I just give up.&#8221;</div><div class="qblock-who">Meera, 31 &#8212; Marketing Manager, Pune</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>04 &#8212; Affinity Mapping</div>
+  <h2 class="sec-hl reveal">Clustering 40+ observations<br><em>into 6 core themes</em></h2>
+  <p class="sec-body reveal">After 8 interviews I had 40+ discrete observations in FigJam. Two rounds of clustering &#8212; first independently, then with a colleague to check for confirmation bias.</p>
+  <div class="aff-grid reveal mt40">
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:80px;"></div><div class="aff-obs">14 observations</div></div><div class="aff-theme">Filter Fatigue</div><div class="aff-pattern">Strongest signal. Filters resetting, repeated work, session abandonment.</div><div class="aff-impl">Dietary mode must be a persistent user-level profile, not a session filter.</div></div>
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:58px;"></div><div class="aff-obs">9 observations</div></div><div class="aff-theme">Language Friction</div><div class="aff-pattern">Exclusively from semi-urban cohort. Wrong orders, lack of ordering confidence.</div><div class="aff-impl">Language selection as onboarding Step 1 &#8212; before any content loads.</div></div>
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:52px;"></div><div class="aff-obs">8 observations</div></div><div class="aff-theme">App-Switching Overhead</div><div class="aff-pattern">Users describe delivery/dine-in as artificially separated. Strong consolidation desire.</div><div class="aff-impl">Unified Order/Dine-In toggle as a top-level mode, not a filter.</div></div>
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:46px;"></div><div class="aff-obs">7 observations</div></div><div class="aff-theme">Trust Deficit</div><div class="aff-pattern">Users verify labels externally. Self-reported dietary tags are not trusted.</div><div class="aff-impl">Macro data on every food card. Standardized diet criteria in the data model.</div></div>
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:40px;"></div><div class="aff-obs">6 observations</div></div><div class="aff-theme">Discovery Time</div><div class="aff-pattern">90-second abandonment threshold. Restaurant-first IA forces irrelevant browsing.</div><div class="aff-impl">Lifestyle-first IA &#8212; dish and diet first, restaurant second.</div></div>
+    <div class="aff-card"><div class="aff-bar-wrap"><div class="aff-bar" style="width:34px;"></div><div class="aff-obs">5 observations</div></div><div class="aff-theme">Mental Model Mismatch</div><div class="aff-pattern">Users think &#8220;what I can eat&#8221;, apps show &#8220;where to eat&#8221;. Fundamental IA conflict.</div><div class="aff-impl">Reframe the entire product premise from restaurant-first to diet-first.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>05 &#8212; Current State Journey Map</div>
+  <h2 class="sec-hl reveal">Where the experience<br><em>breaks down</em></h2>
+  <p class="sec-body reveal">Arjun&#8217;s current-state journey attempting to find and order a keto lunch on a weekday. This is a <strong>daily task</strong> for him. The map exposes exactly where cognitive load spikes &#8212; and where he gives up.</p>
+  <div class="reveal" style="overflow-x:auto;margin-top:36px;border-radius:12px;border:1px solid var(--li);">
+    <table class="j-table">
+      <thead><tr><th>Stage</th><th>Action</th><th>Thinking</th><th>Feeling</th><th>Pain Point</th><th>Opportunity</th></tr></thead>
+      <tbody>
+        <tr><td class="j-stage">1. Launch</td><td>Opens Swiggy at 1 PM</td><td>I need keto. I need to set filters first.</td><td class="j-feel f-res">&#128528; Resigned</td><td>Already expects this will take time</td><td class="j-opp">Persistent diet mode skips this step</td></tr>
+        <tr><td class="j-stage">2. Filter</td><td>Navigates to filter menu, applies Keto</td><td>Why do I do this every single time?</td><td class="j-feel f-fru">&#128548; Frustrated</td><td>Filters reset from last session</td><td class="j-opp">Dietary mode saved as permanent profile</td></tr>
+        <tr><td class="j-stage">3. Browse</td><td>Scrolls through restaurants, opens 3&#8211;4</td><td>Does this place actually do keto or just labelled?</td><td class="j-feel f-unc">&#128533; Uncertain</td><td>Keto labels unverified, no macro data</td><td class="j-opp">Macro data + verified labels on every card</td></tr>
+        <tr><td class="j-stage">4. Verify</td><td>Googles restaurant menu to check ingredients</td><td>This takes longer than the actual ordering.</td><td class="j-feel f-ann">&#128545; Annoyed</td><td>Must leave the app to verify claims</td><td class="j-opp">All macro and ingredient data in-app</td></tr>
+        <tr><td class="j-stage">5. Abandon</td><td>Either orders (avg 4.2 min) or gives up</td><td>Fine, I&#8217;ll just order dal chawal. I&#8217;ll be strict tomorrow.</td><td class="j-feel f-def">&#128532; Defeated</td><td>Keto goal unmet. High abandonment rate</td><td class="j-opp">Relevant results in under 60 sec via mode-first IA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ins-banner reveal mt40"><div class="ins-banner-l">Key Journey Insight</div><div class="ins-banner-t">The highest emotional pain is not at the point of ordering &#8212; it&#8217;s at the <strong style="color:var(--m);">filter and verify stages</strong>, which are entirely avoidable with persistent preferences and trustworthy nutritional data.</div></div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>06 &#8212; Jobs To Be Done</div>
+  <h2 class="sec-hl reveal">What users are hiring<br><em>an app to do</em></h2>
+  <p class="sec-body reveal">Instead of asking &#8216;what features do users want?&#8217; I asked: what job are they hiring this app to do, and what does success look like?</p>
+  <div class="two-col mt48">
+    <div class="jtbd-card reveal d1">
+      <div class="jtbd-hdr"><div class="jtbd-name">Arjun &#8212; The Dietary Purist</div><div class="jtbd-job">&#8220;Find and order a keto meal I can trust is actually keto, in the time I have at lunch, without spending mental energy I don&#8217;t have.&#8221;</div></div>
+      <div class="jtbd-body">
+        <div class="jtbd-lbl">Emotional Jobs</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel in control of health goals, not fighting the app to maintain them</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel the app knows him and respects his choices without repetition</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel confident macros are correct without external verification</div>
+        <div class="jtbd-lbl">Social Jobs</div>
+        <div class="jtbd-item"><div class="jdot b"></div>Be seen as disciplined &#8212; not just someone who &#8220;tries&#8221; to eat healthy</div>
+        <div class="jtbd-item"><div class="jdot b"></div>Not explain to colleagues why lunch took 20 minutes to arrange</div>
+        <div class="jtbd-lbl">Jobs the Current App is Failing</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Reduce the daily cognitive load of maintaining dietary discipline</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Build trust in nutritional claims so external verification isn&#8217;t needed</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Make dietary discipline feel effortless, not a constant battle</div>
+      </div>
+    </div>
+    <div class="jtbd-card reveal d2">
+      <div class="jtbd-hdr" style="background:#7A4D0A;"><div class="jtbd-name" style="color:#f5e4c0;">Priya &#8212; The Vernacular Traditionalist</div><div class="jtbd-job">&#8220;Find and order familiar food in a language I&#8217;m confident in, so I&#8217;m sure I&#8217;m ordering what I actually want.&#8221;</div></div>
+      <div class="jtbd-body">
+        <div class="jtbd-lbl">Emotional Jobs</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel respected as a user whose language is as valid as English</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel confident and competent when using digital services</div>
+        <div class="jtbd-item"><div class="jdot g"></div>Feel the experience reflects her food culture, not Western vocabulary</div>
+        <div class="jtbd-lbl">Social Jobs</div>
+        <div class="jtbd-item"><div class="jdot b"></div>Be a confident digital service user &#8212; not dependent on English</div>
+        <div class="jtbd-item"><div class="jdot b"></div>Order the right thing for guests without risk of surprises</div>
+        <div class="jtbd-lbl">Jobs the Current App is Failing</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Allow her to express food preferences in her first language</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Translate not just language but cultural food context</div>
+        <div class="jtbd-item"><div class="jdot r"></div>Build confidence that she will receive exactly what she expected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>07 &#8212; Pain Point Prioritization</div>
+  <h2 class="sec-hl reveal">Impact vs. frequency &#8212;<br><em>what to solve first</em></h2>
+  <p class="sec-body reveal">With 6 identified themes, I mapped each against Frequency and Impact. Problems in the top-right quadrant &#8212; high frequency AND high impact &#8212; define the MVP. This prioritization directly shaped the three design pillars.</p>
+  <div class="tbl-wrap reveal mt40">
+    <table>
+      <thead><tr><th>Pain Point</th><th>Frequency</th><th>Impact</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Filter fatigue &#8212; preferences resetting every session</strong></td><td class="freq-hi">Very High (6/8 users)</td><td class="freq-hi">Very High &#8212; blocks daily task</td><td><span class="p-badge p0">P0 &#8212; Must solve first</span></td></tr>
+        <tr><td><strong>Restaurant-first IA causing slow discovery</strong></td><td class="freq-hi">High (7/8 users)</td><td class="freq-hi">Very High &#8212; 4+ min task time</td><td><span class="p-badge p0">P0 &#8212; Must solve first</span></td></tr>
+        <tr><td><strong>No regional language support</strong></td><td class="freq-hi">High within segment (3/3)</td><td class="freq-hi">Very High &#8212; wrong orders, distrust</td><td><span class="p-badge p0">P0 &#8212; Core differentiator</span></td></tr>
+        <tr><td><strong>Delivery / dine-in app-switching</strong></td><td class="freq-md">Medium (5/8 users)</td><td class="freq-md">Medium &#8212; frustrating, not blocking</td><td><span class="p-badge p1">P1 &#8212; Competitive advantage</span></td></tr>
+        <tr><td><strong>Trust deficit in dietary labels</strong></td><td class="freq-md">Medium (4/8 users)</td><td class="freq-hi">High &#8212; causes external verification</td><td><span class="p-badge p1">P1 &#8212; Build in V1</span></td></tr>
+        <tr><td><strong>No macro / allergen data on dishes</strong></td><td class="freq-md">Medium (4/8 users)</td><td class="freq-md">Medium &#8212; workaround exists</td><td><span class="p-badge p2">P2 &#8212; Restaurant data dependency</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-body reveal mt40" style="font-style:italic;color:var(--as);">The top 3 P0 pain points map exactly to the three design pillars. Not by coincidence &#8212; by evidence.</p>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>08 &#8212; Empathy Map</div>
+  <h2 class="sec-hl reveal">Arjun &#8212; <em>The Dietary Purist</em></h2>
+  <p class="sec-body reveal">Built from Arjun&#8217;s interview transcript and task observation session. Reveals the gaps between stated behavior and actual experience.</p>
+  <div class="em-grid reveal mt40">
+    <div class="em-q"><div class="em-ql s">&#128172; Says</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>&#8220;I know what I can and can&#8217;t eat &#8212; I just need the app to know too&#8221;</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>&#8220;Finding keto food shouldn&#8217;t take this long&#8221;</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>&#8220;I don&#8217;t trust the keto label on most items&#8221;</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>&#8220;I wish this was as easy as just searching a diet&#8221;</div>
+    </div>
+    <div class="em-q"><div class="em-ql t">&#128161; Thinks</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Why does this app not remember what I eat?</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Is this restaurant actually keto or just labelled that way?</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>I&#8217;m wasting my lunch break doing this</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>If I can&#8217;t find something quickly I&#8217;ll just give up today</div>
+    </div>
+    <div class="em-q"><div class="em-ql d">&#127919; Does</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Re-applies dietary filters at the start of every session</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Opens 2&#8211;4 restaurant menus before deciding</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Cross-checks restaurant menus on Google to verify keto claims</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Abandons after ~90 seconds and orders something non-keto</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#8594;</span>Tracks macros manually in a separate app</div>
+    </div>
+    <div class="em-q"><div class="em-ql f">&#10084;&#65039; Feels</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#128548;</span>Frustrated &#8212; how much work a simple task takes</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#128533;</span>Uncertain &#8212; whether food matches his requirements</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#128532;</span>Defeated &#8212; when he abandons his diet goal</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#128545;</span>Resentful &#8212; treated as a generic user every session</div>
+      <div class="em-item"><span style="flex-shrink:0;width:16px;">&#128543;</span>Guilty &#8212; when he orders off-diet due to time pressure</div>
+    </div>
+  </div>
+  <div class="ins-banner reveal mt40"><div class="ins-banner-l">Key Empathy Map Insight</div><div class="ins-banner-t">Arjun&#8217;s deepest frustration is not the time &#8212; it&#8217;s the feeling of being treated as a generic user by a product he uses <strong style="color:var(--m);">every single day</strong>. This daily resentment compounds into a product loyalty crisis.</div></div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>09 &#8212; Competitive Analysis</div>
+  <h2 class="sec-hl reveal">Where every competitor<br><em>leaves the market open</em></h2>
+  <p class="sec-body reveal">Benchmarked 4 direct and adjacent competitors across 6 criteria derived from research. Goal: map the exact whitespace Green Chef occupies.</p>
+  <div class="tbl-wrap reveal mt40">
+    <table>
+      <thead><tr><th>App</th><th>Persistent Diet Mode</th><th>Regional Languages</th><th>Delivery + Dine-In</th><th>Macro Data</th><th>Diet-First IA</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Swiggy</strong></td><td class="td-y">&#9675; Partial</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td></tr>
+        <tr><td><strong>Zomato</strong></td><td class="td-y">&#9675; Partial</td><td class="td-r">&#10005; No</td><td class="td-g">&#10003; Yes</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td></tr>
+        <tr><td><strong>EatFit</strong></td><td class="td-g">&#10003; Yes</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td><td class="td-g">&#10003; Yes</td><td class="td-y">&#9675; Partial</td></tr>
+        <tr><td><strong>Thrive</strong></td><td class="td-y">&#9675; Partial</td><td class="td-r">&#10005; No</td><td class="td-r">&#10005; No</td><td class="td-y">&#9675; Partial</td><td class="td-r">&#10005; No</td></tr>
+        <tr class="gc-row"><td><strong>Green Chef &#10022;</strong></td><td class="td-g">&#10003; Yes</td><td class="td-g">&#10003; Yes</td><td class="td-g">&#10003; Yes</td><td class="td-g">&#10003; Yes</td><td class="td-g">&#10003; Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sec-body reveal mt40">No competitor offers all five capabilities simultaneously. More critically, <strong>none have language as a first-class design concern</strong> &#8212; which matters enormously in a market as linguistically diverse as India.</p>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>10 &#8212; User Personas</div>
+  <h2 class="sec-hl reveal">Two archetypes,<br><em>one root friction</em></h2>
+  <p class="sec-body reveal">Both users are capable, motivated, and digitally fluent. The existing apps aren&#8217;t failing them on logistics &#8212; they&#8217;re failing them on <strong>cognitive respect</strong>.</p>
+  <div class="two-col mt48">
+    <div class="pc reveal d1">
+      <div class="pc-top"><div class="pc-avatar" style="background:#e8f5e4;color:#1a3d1f;">AR</div><div><div class="pc-name">Arjun Rane, 28</div><div class="pc-role">Senior Product Manager &#183; Mumbai</div><span class="pc-tag" style="background:#e8f5e4;color:#1a3d1f;">The Dietary Purist</span></div></div>
+      <div class="pc-body">
+        <div class="pc-q">&#8220;I&#8217;ve been keto for two years. The app doesn&#8217;t know that. Every lunch I spend 10 minutes proving it again &#8212; and half the time I can&#8217;t verify the ingredients, so I give up and order something I&#8217;ll regret.&#8221;</div>
+        <div class="pc-lbl">Pain Points</div>
+        <div class="pc-item"><div class="dot-r"></div>Dietary filters reset every session &#8212; no persistent profile</div>
+        <div class="pc-item"><div class="dot-r"></div>Macro and allergen data missing from most menu items</div>
+        <div class="pc-item"><div class="dot-r"></div>&#8216;Keto-friendly&#8217; labels used without verifiable criteria</div>
+        <div class="pc-item"><div class="dot-r"></div>Restaurant-first IA forces scanning irrelevant menus</div>
+        <div class="pc-lbl">Goals</div>
+        <div class="pc-item"><div class="dot-g"></div>Find a keto meal in under 60 seconds, every weekday</div>
+        <div class="pc-item"><div class="dot-g"></div>Trust macro claims without cross-checking on Google</div>
+        <div class="pc-item"><div class="dot-g"></div>An app that &#8220;knows him&#8221; and respects his dietary identity</div>
+      </div>
+    </div>
+    <div class="pc reveal d2">
+      <div class="pc-top"><div class="pc-avatar" style="background:#faeeda;color:#7a4d0a;">PD</div><div><div class="pc-name">Priya Deshmukh, 44</div><div class="pc-role">School Teacher &#183; Nagpur</div><span class="pc-tag" style="background:#faeeda;color:#7a4d0a;">The Vernacular Traditionalist</span></div></div>
+      <div class="pc-body">
+        <div class="pc-q">&#8220;I ordered &#8216;glazed chicken&#8217; thinking it was the clay-pot style my husband likes. It came very sweet, like a dessert. I can use a phone perfectly well &#8212; I just don&#8217;t always know what these English words mean for food.&#8221;</div>
+        <div class="pc-lbl">Pain Points</div>
+        <div class="pc-item"><div class="dot-r"></div>All food apps default to English with no regional option</div>
+        <div class="pc-item"><div class="dot-r"></div>English culinary terms (glazed, braised, confit) cause ordering errors</div>
+        <div class="pc-item"><div class="dot-r"></div>Regional cuisines poorly surfaced or mislabeled in English</div>
+        <div class="pc-item"><div class="dot-r"></div>Photos alone insufficient to verify unfamiliar preparations</div>
+        <div class="pc-lbl">Goals</div>
+        <div class="pc-item"><div class="dot-g"></div>Browse and order entirely in Marathi, without needing English</div>
+        <div class="pc-item"><div class="dot-g"></div>Find authentic regional dishes without guessing English names</div>
+        <div class="pc-item"><div class="dot-g"></div>Fully confident the dish that arrives is what she expected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>11 &#8212; Solution Framework</div>
+  <h2 class="sec-hl reveal">Three pillars,<br><em>one coherent experience</em></h2>
+  <p class="sec-body reveal">The solution is a reframing of the product&#8217;s core assumption. Instead of &#8220;show restaurants, let users filter,&#8221; Green Chef asks: <em>who is this user, and what do they eat?</em></p>
+  <div class="three-col mt48">
+    <div class="pillar reveal d1"><div class="pillar-n">1</div><div class="pillar-icon">&#127919;</div><div class="pillar-name">Lifestyle-First Information Architecture</div><div class="pillar-desc">Dietary preferences set at onboarding become the foundation of every screen. Home, search, and recommendations all respect the user&#8217;s mode by default. The architecture is inverted: diet first, restaurant second. No re-filtering.</div></div>
+    <div class="pillar reveal d2"><div class="pillar-n">2</div><div class="pillar-icon">&#128483;&#65039;</div><div class="pillar-name">Vernacular-First Language Layer</div><div class="pillar-desc">Language selected at the very first screen &#8212; before any content loads. All dish names, descriptions, and CTAs localized to the user&#8217;s choice. English is one option among equals. Components designed for Marathi text expansion (~30% longer than English).</div></div>
+    <div class="pillar reveal d3"><div class="pillar-n">3</div><div class="pillar-icon">&#128279;</div><div class="pillar-name">Unified Delivery + Dining Flow</div><div class="pillar-desc">A persistent Order/Dine-In toggle on the home screen at equal visual weight. The same search, restaurant card, and dietary filters serve both intents. One app, one mental model, zero context switching.</div></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="kicker reveal"><span></span>12 &#8212; Design Process</div>
+  <h2 class="sec-hl reveal">How the design<br><em>actually evolved</em></h2>
+  <p class="sec-body reveal">This wasn&#8217;t a linear journey. Each stage surfaced something unexpected &#8212; and the best decisions came from those surprises.</p>
+  <div class="timeline">
+    <div class="tl-step reveal"><div class="tl-dot">1</div><div class="tl-week">Week 1 &#8212; Exploration</div><div class="tl-title">Low-fidelity wireframes: 3 structural hypotheses</div><div class="tl-body">Sketched three competing homepage architectures &#8212; restaurant-first, category-first, and lifestyle-mode-first &#8212; with no visual treatment. Ran a 5-second first-impression test with 4 participants before investing in any visual design.</div><div class="tl-dec">Lifestyle-mode-first won &#8212; all 4 participants found a suitable dish in under 60 seconds. Restaurant-first averaged 3.5 minutes. Structure locked in Week 1.</div><div class="tl-chips"><span class="tl-chip">Sketches</span><span class="tl-chip">5-sec test (n=4)</span><span class="tl-chip">IA decision log</span></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">2</div><div class="tl-week">Week 1&#8211;2 &#8212; Architecture</div><div class="tl-title">Card sorting to validate the diet taxonomy</div><div class="tl-body">Open card sort with 6 participants using 32 dish cards. Asked them to group dishes in any way that felt natural, with no category names suggested. Result was decisive.</div><div class="tl-dec">5 of 6 participants grouped by dietary category. Only 1 by cuisine type. Replaced cuisine-based navigation entirely with lifestyle taxonomy.</div><div class="tl-chips"><span class="tl-chip">Card sort (n=6)</span><span class="tl-chip">Affinity map</span><span class="tl-chip">IA sitemap</span></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">3</div><div class="tl-week">Week 2 &#8212; Design System</div><div class="tl-title">Building for multilingual text expansion</div><div class="tl-body">Component library using atomic design: 12 atoms, 8 molecules, 4 organisms. Critical constraint: Marathi text runs ~28&#8211;32% longer than equivalent English strings. Every button and label sized for worst-case multilingual length.</div><div class="tl-dec">All interactive elements use flexible width with min/max constraints. Fixed-width buttons eliminated after multilingual stress testing in Figma.</div><div class="tl-chips"><span class="tl-chip">Figma component library</span><span class="tl-chip">Color tokens</span><span class="tl-chip">Multilingual stress test</span></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">4</div><div class="tl-week">Week 3 &#8212; High Fidelity</div><div class="tl-title">18 screens across 3 core user flows</div><div class="tl-body">Three primary journeys: (1) onboarding with language and lifestyle setup, (2) discovery and ordering in Keto mode, (3) finding and booking a dine-in reservation. Visual language: deep forest green, warm cream.</div><div class="tl-chips"><span class="tl-chip">18 screens in Figma</span><span class="tl-chip">3 flow prototypes</span><span class="tl-chip">Auto-layout throughout</span></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">5</div><div class="tl-week">Week 4 &#8212; Testing &amp; Iteration</div><div class="tl-title">Moderated usability test &#8212; 5 participants, 3 tasks</div><div class="tl-body">Three tasks: find a keto lunch; book a table for tonight; switch app language to Hindi. Think-aloud protocol throughout. Task 2 &#8212; the booking flow &#8212; had a <strong>40% failure rate</strong>. Users assumed the app was delivery-only.</div><div class="tl-dec">Booking moved to a top-level mode toggle on the home screen. Second round: 100% task completion. Time on task: 67s &#8594; 18s.</div><div class="tl-chips"><span class="tl-chip">Maze test (n=5)</span><span class="tl-chip">Think-aloud recordings</span><span class="tl-chip">2 critical iterations</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>13 &#8212; Key Design Iterations</div>
+  <h2 class="sec-hl reveal">What the testing <em>broke</em><br>and what changed</h2>
+  <p class="sec-body reveal">The most valuable design decisions came from watching things fail. Two major patterns required complete redesigns before the prototype was usable.</p>
+  <div class="two-col mt48">
+    <div>
+      <div class="reveal">
+        <div class="iter-lbl bef">Problem &#8212; Iteration 1</div>
+        <div class="iter-card bef"><strong>Table booking was buried in the restaurant detail page.</strong> 2 of 5 users never found it. 3 found it after 45+ seconds of confused exploration. All 5 initially assumed the app was delivery-only.</div>
+        <div class="iter-arrow">&#8595;</div>
+        <div class="iter-lbl aft">Solution &#8212; Result</div>
+        <div class="iter-card aft"><strong>A persistent &#8220;Order Now / Dine In&#8221; toggle added to the home screen</strong> at equal visual weight to delivery. Both modes share the same search and dietary filters.<div class="iter-result">Task success: 60% &#8594; 100% &nbsp;&#183;&nbsp; Time: 67s &#8594; 18s</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="reveal">
+        <div class="iter-lbl bef">Problem &#8212; Iteration 2</div>
+        <div class="iter-card bef"><strong>Language selection was buried in Settings.</strong> All 3 semi-urban participants spent 3+ minutes looking without success. One gave up entirely. Language as a &#8220;setting&#8221; signals it&#8217;s an edge case &#8212; which it isn&#8217;t.</div>
+        <div class="iter-arrow">&#8595;</div>
+        <div class="iter-lbl aft">Solution &#8212; Result</div>
+        <div class="iter-card aft"><strong>Language selection became Step 1 of onboarding,</strong> before any content loads. All 6 languages shown in their own native scripts &#8212; users identify their language visually without needing English first.<div class="iter-result">Task success: 40% &#8594; 100% &nbsp;&#183;&nbsp; All 3 semi-urban: first attempt</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-dark" id="outcomes">
+  <div class="kicker reveal"><span></span>14 &#8212; Outcomes</div>
+  <h2 class="sec-hl reveal">Results from<br><em>usability testing</em></h2>
+  <p class="sec-body reveal">All metrics from a moderated usability study with 5 participants. Not production data &#8212; real, observed behavior with a real clickable prototype.</p>
+  <div class="metric-grid mt48">
+    <div class="metric-card reveal d1"><div class="metric-num">4.4&#215;</div><div class="metric-lbl">Faster time-to-first-relevant-dish vs. benchmark apps (58 sec vs. 4.2 min)</div></div>
+    <div class="metric-card reveal d2"><div class="metric-num">100%</div><div class="metric-lbl">Booking task completion after moving toggle to home screen</div></div>
+    <div class="metric-card reveal d3"><div class="metric-num">100%</div><div class="metric-lbl">Language switch task completion after moving to onboarding Step 1</div></div>
+    <div class="metric-card reveal d4"><div class="metric-num">5/5</div><div class="metric-lbl">Rated onboarding &#8220;Easy&#8221; or &#8220;Very Easy&#8221; &#8212; including all 3 semi-urban users</div></div>
+    <div class="metric-card reveal d5"><div class="metric-num">0</div><div class="metric-lbl">Participants who needed to re-apply their diet mode mid-session</div></div>
+  </div>
+  <div style="margin-top:48px;">
+    <div class="tbl-wrap reveal" style="border-color:rgba(255,255,255,.1);">
+      <table>
+        <thead><tr><th>Metric</th><th>Finding</th><th>What It Validates</th></tr></thead>
+        <tbody style="background:#1A3D1F;">
+          <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="color:var(--m);font-weight:500;">Time to first relevant dish</td><td style="color:rgba(255,255,255,.65);">4.4&#215; faster than benchmark apps (58 sec vs. 4.2 min)</td><td style="color:rgba(255,255,255,.45);">Lifestyle-first IA over restaurant-first</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="color:var(--m);font-weight:500;">Booking task completion</td><td style="color:rgba(255,255,255,.65);">60% &#8594; 100% after moving toggle to home screen</td><td style="color:rgba(255,255,255,.45);">Discoverability of dine-in was the failure mode</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="color:var(--m);font-weight:500;">Language switch task</td><td style="color:rgba(255,255,255,.65);">40% &#8594; 100% after moving to onboarding Step 1</td><td style="color:rgba(255,255,255,.45);">Language as a setting is wrong &#8212; must be first-class</td></tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="color:var(--m);font-weight:500;">Onboarding ease rating</td><td style="color:rgba(255,255,255,.65);">5/5 rated &#8220;Easy&#8221; or &#8220;Very Easy&#8221; including semi-urban users</td><td style="color:rgba(255,255,255,.45);">Language-first onboarding reduced barriers for key segment</td></tr>
+          <tr><td style="color:var(--m);font-weight:500;">Keto filter errors</td><td style="color:rgba(255,255,255,.65);">0 participants needed to re-apply diet mode mid-session</td><td style="color:rgba(255,255,255,.45);">Persistent mode is the correct solution to filter fatigue</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="low-fidelity">
+  <div class="kicker reveal"><span></span>Early Concepts</div>
+  <h2 class="sec-hl reveal">Low-Fidelity<br><em>Wireframes</em></h2>
+  <div class="case-study-visual reveal mt48">
+    <img src="green chef  LOWFIDEALITY.png" alt="3D Modeling Process" class="case-study-image">
+  </div>
+</section>
+
+<section id="final-mockups">
+  <div class="kicker reveal"><span></span>Final Designs</div>
+  <h2 class="sec-hl reveal">High-Fidelity<br><em>Mockups</em></h2>
+  <div class="mockup-grid reveal mt48">
+    <img src="GC High Fideality 3.png" alt="Hero Render" class="case-study-image">
+    <img src="GC High Fideality 4.png" alt="Detail Render" class="case-study-image">
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal"><span></span>15 &#8212; Learnings &amp; Reflection</div>
+  <h2 class="sec-hl reveal">What I would do<br><em>differently</em></h2>
+  <p class="sec-body reveal">Every project teaches you something you couldn&#8217;t have learned any other way.</p>
+  <div class="mt48 reveal">
+    <div class="learning"><div class="l-num">1</div><div><div class="l-title">Test structure before you test visuals</div><div class="l-body">My first usability session was on high-fidelity screens. The booking failure could have been caught at the wireframe stage &#8212; two weeks earlier. Testing with paper prototypes from Week 1 would have surfaced structural problems before I invested in visual polish. I now treat usability testing as a continuous rhythm, not a final gate.</div></div></div>
+    <div class="learning"><div class="l-num">2</div><div><div class="l-title">Semi-urban users needed more research representation</div><div class="l-body">My 3 semi-urban participants shaped the entire language pillar &#8212; a disproportionate influence from a small sample. With a larger regional sample (10+ users across 3+ cities), I could have segmented confidently by city tier, literacy level, and language group. Better research breadth equals higher confidence downstream.</div></div></div>
+    <div class="learning"><div class="l-num">3</div><div><div class="l-title">The user-facing design is only half the problem</div><div class="l-body">The &#8220;Keto Mode&#8221; works as a UX concept &#8212; but only if restaurants tag menus accurately with verified ingredients, macros, and allergen data. I designed the consumer layer with care and almost no thought for the restaurant-side data model. A fully realized product design would need to solve the supply-side problem. This is what separates a portfolio project from a shipped product.</div></div></div>
+    <div class="learning"><div class="l-num">4</div><div><div class="l-title">Card sorting earlier would have saved a week</div><div class="l-body">I ran the card sort in Week 2, after already sketching three IA options. Running it in Week 1 &#8212; even with just 3 participants &#8212; would have eliminated two of those options immediately. Research is always cheaper than redesign.</div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="ft-brand">Prathamesh <span>Bhutada</span></div>
+    <div class="ft-sub">UX/UI Designer &#183; Pune, India &#183; prathameshbhutada.design@gmail.com</div>
+  </div>
+  <a href="mailto:prathameshbhutada.design@gmail.com" class="ft-cta">Let&#8217;s work together &#8594;</a>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>

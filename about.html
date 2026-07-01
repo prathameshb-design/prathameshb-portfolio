@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Prathamesh Bhutada</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="sub-page">
+
+    <header>
+        <nav class="container floating-nav">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="menu-icon">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-navigation-header container">
+             <div class="breadcrumbs">
+                <a href="index.html">Home</a> &gt; <span>About</span>
+            </div>
+             <a href="index.html" class="back-arrow-link">&larr; Back to Home</a>
+        </div>
+
+        <!-- --- About Me Section --- -->
+        <section id="about-hero" class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="fade-in">About Me</h2>
+                    <p class="fade-in">Enthusiastic and dedicated aspiring UI/UX Designer and Frontend Developer with Strong Communication, Creativity, and Time Management skills. Eager learner, dedicated to innovation, with a year-long project currently in the process of obtaining a patent. I develop Websites for fun.</p>
+                    <p class="fade-in">I am passionate about creating intuitive, beautiful, and functional digital experiences. My skills in frontend development allow me to bring my designs to life, ensuring a seamless transition from concept to final product.</p>
+                    
+                    <!-- CTA Container -->
+                    <div class="cta-container fade-in">
+                        <a href="index.html#contact" class="cta-btn">Get In Touch</a>
+                        <a href="Prathamesh Bhutada Resume (2).pdf" class="cta-btn secondary" target="_blank" rel="noopener noreferrer">See Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Skills Section --- -->
+        <section id="skills-page" class="container">
+            <h2 class="fade-in">My Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-item fade-in"><h3>Figma</h3></div>
+                <div class="skill-item fade-in"><h3>Adobe Illustrator</h3></div>
+                <div class="skill-item fade-in"><h3>Adobe Photoshop</h3></div>
+                <div class="skill-item fade-in"><h3>Blender</h3></div>
+                <div class="skill-item fade-in"><h3>HTML & CSS</h3></div>
+                <div class="skill-item fade-in"><h3>JavaScript</h3></div>
+            </div>
+        </section>
+
+        <!-- --- Certifications Section (Updated for Images) --- -->
+        <section id="certifications" class="container">
+            <h2 class="fade-in">Certifications</h2>
+            <div class="cert-grid">
+                
+                <!-- Certificate 1 -->
+                <!-- Replace 'cert-1.jpg' with your actual image file name -->
+                <div class="cert-item fade-in" onclick="openCertModal('University of Virginia-PB.jpg')">
+                    <div class="cert-img-wrapper">
+                        <img src="University of Virginia-PB.jpg" alt="Google UX Certificate">
+                        <div class="cert-overlay"><span>View Certificate</span></div>
+                    </div>
+                    <h3>Design Thinking for Innovation (University of Virginia)</h3>
+                    <p>Coursera</p>
+                </div>
+
+                <!-- Certificate 2 -->
+                <div class="cert-item fade-in" onclick="openCertModal('parsons.jpg')">
+                    <div class="cert-img-wrapper">
+                        <img src="parsons.jpg" alt="Frontend Dev Certificate">
+                        <div class="cert-overlay"><span>View Certificate</span></div>
+                    </div>
+                    <h3>Using Design to Generate Innovative Business Solutions (The New School Parsons) </h3>
+                    <p>Coursera</p>
+                </div>
+
+                <!-- Certificate 3 -->
+                <div class="cert-item fade-in" onclick="openCertModal('IIT Certificate.jpg')">
+                    <div class="cert-img-wrapper">
+                        <img src="IIT Certificate.jpg" alt="UX Design">
+                        <div class="cert-overlay"><span>View Certificate</span></div>
+                    </div>
+                    <h3>UX Design: An Introduction</h3>
+                    <p>Coursera (IIT Guwahati)</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- --- Info Cards Section --- -->
+        <section id="info-cards" class="container">
+            <h2 class="fade-in">My Design Philosophy</h2>
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <h3>User-Centric Design</h3>
+                    <p>I focus on creating intuitive and accessible interfaces that provide a seamless user experience, driven by thorough research and empathy for the user's needs.</p>
+                </div>
+                <div class="info-card fade-in">
+                    <h3>Responsive Development</h3>
+                    <p>My approach to frontend development ensures that websites look and perform beautifully on all devices, from mobile phones to desktop screens.</p>
+                </div>
+                <div class="info-card fade-in">
+                    <h3>Creative Problem-Solving</h3>
+                    <p>I enjoy tackling complex challenges and finding innovative solutions that balance user goals with business objectives and technical constraints.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Prathamesh Bhutada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Image Viewer Modal (Added this) -->
+    <div id="cert-modal" class="image-modal" onclick="closeCertModal()">
+        <span class="close-image-modal">&times;</span>
+        <!-- The image src will be set by JavaScript -->
+        <img class="modal-content-img" id="cert-modal-img">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

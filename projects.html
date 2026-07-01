@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Prathamesh Bhutada</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="sub-page">
+
+    <header>
+        <nav class="container floating-nav">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="menu-icon">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-navigation-header container">
+            <div class="breadcrumbs">
+                <a href="index.html">Home</a> &gt; <span>Projects</span>
+            </div>
+            <a href="index.html" class="back-arrow-link">&larr; Back to Home</a>
+        </div>
+        <section id="projects-page" class="container">
+            <h2>My Work</h2>
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <a href="project-1.html" class="project-tile fade-in">
+                    <div class="project-item">
+                        <div class="project-image">
+                            <img src="Irctc Hero page 1.png" alt="Project One Thumbnail">
+                        </div>
+                        <div class="project-details">
+                            <h3>IRCTC App ReDesign. </h3>
+                            <p>A strategic deconstruction of India’s busiest travel platform, this redesign targets the elimination of cognitive load through a modernized, friction-free interface. The objective was to streamline high-stakes operations—from booking to cancellation—transforming them into seamless, linear journeys. Anchored in inclusive design principles, the new system delivers absolute clarity and lightning-fast navigation, setting a new benchmark for utility applications.</p>
+                            <div class="project-tags">
+                                <span>Figma</span>
+                                <span>UI/UX</span>
+                                <span>Mobile App</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 (LOCKED) -->
+                <!-- Note: onclick triggers the modal -->
+                <a href="javascript:void(0)" onclick="openPasswordModal('project-2.html')" class="project-tile fade-in">
+                    <div class="project-item">
+                        <div class="project-image">
+                            <img src="Bajaj Hero page.png" alt="Project Two Thumbnail">
+                        </div>
+                        <div class="project-details">
+                            <h3>Bajaj Internship Work 🔒</h3> 
+                            <p>This project is password protected. Click to view.</p>
+                            <div class="project-tags">
+                                <span>UI Design</span>
+                                <span>UX Research</span>
+                                <span>B2C </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="project-3.html" class="project-tile fade-in">
+                    <div class="project-item">
+                        <div class="project-image">
+                            <img src="GC Hero page 1.png" alt="Project Three Thumbnail">
+                        </div>
+                        <div class="project-details">
+                            <h3>Food Delivery & Dining Booking App.</h3>
+                            <p>Green Chef harmonizes delivery and dining into a unified ecosystem, democratizing healthy gastronomy through vernacular inclusivity. By prioritizing diet-centric discovery within a minimalist interface, it mitigates cognitive load, elevating health mandates from secondary filters to primary navigation drivers.</p>
+                            <div class="project-tags">
+                                <span>Mobile app</span>
+                                <span>UX/UI Design</span>
+                                <span>Figma</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                 <!-- Project 4 -->
+                <a href="project-4.html" class="project-tile fade-in">
+                    <div class="project-item">
+                        <div class="project-image">
+                            <img src="graphic design.png" alt="Project Four Thumbnail">
+                        </div>
+                        <div class="project-details">
+                            <h3>Poster Design. </h3>
+                            <p> A curated collection of high-impact visual identities, blending strategic branding with artistic expression. This portfolio showcases a versatile range of work—from dynamic sports typography to minimalist product campaigns—demonstrating a focus on bold aesthetics, user engagement, and storytelling through design.</p>
+                            <div class="project-tags">
+                                <span>Branding</span>
+                                <span>Illustrator</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 5 -->
+                <a href="project-5.html" class="project-tile fade-in">
+                    <div class="project-item">
+                        <div class="project-image">
+                            <img src="https://placehold.co/600x400/2c3e50/ffffff?text=Project+Five" alt="Project Five Thumbnail">
+                        </div>
+                        <div class="project-details">
+                            <h3>MSME Case Study</h3>
+                            <p>Making GST filing human for India's small businesses.</p>
+                            <div class="project-tags">
+                                    <span>UX </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Password Modal HTML -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePasswordModal()">&times;</span>
+            <h3>Protected Project</h3>
+            <p>Please enter the password to view this project.</p>
+            <input type="password" id="project-password" placeholder="Enter Password">
+            <button class="btn" onclick="checkPassword()">Submit</button>
+            <p id="password-error" style="color: #ff4d4d; display: none; margin-top: 10px;">Incorrect password.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Prathamesh Bhutada. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

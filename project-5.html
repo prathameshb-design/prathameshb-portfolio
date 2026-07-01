@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxSaral — UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --ink-soft: #4a4640;
+  --ink-muted: #9a9590;
+  --paper: #f5f2ec;
+  --paper-warm: #ede9e1;
+  --accent: #c84b2f;
+  --accent-soft: #f0d4cc;
+  --gold: #b8873a;
+  --gold-soft: #f5e8d0;
+  --teal: #1d6e6e;
+  --teal-soft: #d4edec;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  background: rgba(245,242,236,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26,24,20,0.08);
+}
+.nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); letter-spacing: -0.01em; text-decoration: none; transition: color 0.2s ease; display: flex; align-items: center; gap: 8px;}
+.nav-logo:hover { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem 5rem 5rem;
+  position: relative; z-index: 2;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-tag::before {
+  content: ''; width: 24px; height: 1px; background: var(--accent);
+}
+.hero-title {
+  font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.hero-title em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 1.05rem; color: var(--ink-soft); line-height: 1.7;
+  max-width: 440px; margin-bottom: 2.5rem;
+}
+.hero-meta {
+  display: flex; gap: 2.5rem;
+  padding-top: 2rem; border-top: 1px solid rgba(26,24,20,0.1);
+}
+.meta-item { display: flex; flex-direction: column; gap: 4px; }
+.meta-label { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.meta-value { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+
+.hero-right {
+  position: relative; overflow: hidden;
+  background: var(--ink);
+}
+.hero-visual {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.mockup-phone {
+  width: 220px; height: 440px;
+  background: #1e1c18;
+  border-radius: 32px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  padding: 28px 16px 20px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.phone-notch {
+  width: 60px; height: 6px; background: rgba(255,255,255,0.08);
+  border-radius: 3px; margin: 0 auto 20px;
+}
+.phone-screen { height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.phone-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 2px;
+}
+.phone-header-txt { font-size: 9px; color: rgba(255,255,255,0.5); font-family: var(--mono); }
+.phone-greeting { font-family: var(--serif); font-size: 14px; color: #fff; line-height: 1.3; }
+.phone-card {
+  background: rgba(200,75,47,0.15);
+  border: 1px solid rgba(200,75,47,0.3);
+  border-radius: 12px; padding: 12px;
+}
+.phone-card-label { font-size: 7px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--mono); margin-bottom: 4px; }
+.phone-card-value { font-family: var(--serif); font-size: 22px; color: #fff; }
+.phone-card-sub { font-size: 7px; color: #c84b2f; margin-top: 2px; }
+.phone-rows { display: flex; flex-direction: column; gap: 6px; }
+.phone-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.04); border-radius: 8px; padding: 8px 10px;
+}
+.phone-row-left { display: flex; align-items: center; gap: 7px; }
+.phone-dot { width: 6px; height: 6px; border-radius: 50%; }
+.phone-row-text { font-size: 8px; color: rgba(255,255,255,0.6); }
+.phone-row-amt { font-size: 8px; color: rgba(255,255,255,0.8); font-weight: 500; }
+.phone-btn {
+  background: var(--accent); border-radius: 10px; padding: 9px;
+  text-align: center; font-size: 8px; font-weight: 500; color: #fff;
+  letter-spacing: 0.05em; margin-top: auto;
+}
+.hero-bg-text {
+  position: absolute; bottom: -2rem; right: -1rem;
+  font-family: var(--serif); font-size: 10rem; color: rgba(255,255,255,0.03);
+  pointer-events: none; line-height: 1; user-select: none;
+}
+
+/* SECTIONS */
+.section { padding: 6rem 5rem; max-width: 1200px; margin: 0 auto; }
+.section-sm { padding: 4rem 5rem; max-width: 1200px; margin: 0 auto; }
+.section-full { padding: 5rem 0; background: var(--paper-warm); }
+.section-full .section { padding-top: 0; padding-bottom: 0; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+  color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-tag .num { color: var(--accent); }
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+}
+.section-body {
+  font-size: 1rem; color: var(--ink-soft); max-width: 600px; line-height: 1.8;
+}
+
+/* STAT ROW */
+.stat-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px; background: rgba(26,24,20,0.1);
+  border: 1px solid rgba(26,24,20,0.1); border-radius: 16px;
+  overflow: hidden; margin: 4rem 0;
+}
+.stat-box {
+  background: var(--paper); padding: 2.5rem;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.stat-num {
+  font-family: var(--serif); font-size: 3.2rem; color: var(--ink);
+  line-height: 1; letter-spacing: -0.03em;
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.4; max-width: 180px; }
+
+/* PROBLEM */
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.quote-block {
+  background: var(--ink); color: var(--paper);
+  border-radius: 20px; padding: 3rem;
+  position: relative; overflow: hidden;
+}
+.quote-mark {
+  font-family: var(--serif); font-size: 8rem; color: rgba(200,75,47,0.3);
+  line-height: 0.8; margin-bottom: 1rem; display: block;
+}
+.quote-text {
+  font-family: var(--serif); font-size: 1.3rem; line-height: 1.5;
+  color: #fff; margin-bottom: 1.5rem; position: relative; z-index: 1;
+}
+.quote-attr { font-size: 0.8rem; color: var(--ink-muted); font-family: var(--mono); }
+.pain-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.pain-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1.25rem; border-radius: 12px;
+  border: 1px solid rgba(26,24,20,0.08);
+  background: #fff; transition: border-color 0.2s;
+}
+.pain-item:hover { border-color: rgba(200,75,47,0.3); }
+.pain-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.pain-icon.red { background: var(--accent-soft); }
+.pain-icon.gold { background: var(--gold-soft); }
+.pain-icon.teal { background: var(--teal-soft); }
+.pain-content { flex: 1; }
+.pain-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 3px; }
+.pain-desc { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.5; }
+
+/* RESEARCH */
+.research-timeline { position: relative; padding-left: 2rem; }
+.research-timeline::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: rgba(26,24,20,0.12);
+}
+.timeline-item { position: relative; padding: 0 0 2.5rem 2rem; }
+.timeline-dot {
+  position: absolute; left: -2rem; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--paper); outline: 2px solid var(--accent);
+  background: var(--accent);
+  transform: translateX(calc(-50% + 0.5px));
+}
+.timeline-phase { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.timeline-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.5rem; }
+.timeline-body { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; }
+.timeline-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+.pill {
+  font-family: var(--mono); font-size: 0.68rem; padding: 4px 10px;
+  border-radius: 20px; background: var(--paper-warm); color: var(--ink-soft);
+  border: 1px solid rgba(26,24,20,0.08);
+}
+
+/* RESEARCH SPLIT */
+.research-split { display: grid; grid-template-columns: 5fr 4fr; gap: 4rem; align-items: start; }
+
+/* INSIGHTS */
+.insights-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.insight-card {
+  border-radius: 16px; padding: 2rem;
+  border: 1px solid rgba(26,24,20,0.08); background: #fff;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.insight-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,24,20,0.08); }
+.insight-num {
+  font-family: var(--serif); font-size: 4rem; color: rgba(26,24,20,0.05);
+  position: absolute; top: -0.5rem; right: 1rem; line-height: 1;
+  pointer-events: none;
+}
+.insight-tag {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 500;
+}
+.tag-red { color: var(--accent); }
+.tag-gold { color: var(--gold); }
+.tag-teal { color: var(--teal); }
+.insight-title { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.75rem; line-height: 1.3; }
+.insight-body { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+.insight-quote {
+  margin-top: 1rem; padding: 0.75rem 1rem;
+  background: var(--paper); border-radius: 8px;
+  font-size: 0.82rem; color: var(--ink-soft);
+  border-left: 2px solid var(--accent);
+  font-style: italic; line-height: 1.5;
+}
+
+/* PERSONA */
+.persona-card {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 0; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(26,24,20,0.1); background: #fff;
+}
+.persona-left {
+  background: var(--ink); padding: 3rem 2.5rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.persona-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--accent); display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1.8rem; color: #fff;
+}
+.persona-name { font-family: var(--serif); font-size: 1.5rem; color: #fff; }
+.persona-role { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: -1rem; }
+.persona-attrs { display: flex; flex-direction: column; gap: 0.75rem; }
+.persona-attr-label { font-family: var(--mono); font-size: 0.62rem; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; text-transform: uppercase; }
+.persona-attr-value { font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+.persona-quote {
+  font-family: var(--serif); font-style: italic; font-size: 1rem;
+  color: rgba(255,255,255,0.6); line-height: 1.5;
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;
+}
+.persona-right { padding: 3rem; display: flex; flex-direction: column; gap: 2rem; }
+.persona-section-title { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.persona-journey { display: flex; flex-direction: column; gap: 0.5rem; }
+.journey-step { display: flex; gap: 1rem; align-items: flex-start; }
+.journey-step-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.journey-step-text { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.5; }
+.emotion-bar { height: 6px; border-radius: 3px; margin-top: 6px; }
+.persona-goals { display: flex; flex-direction: column; gap: 0.5rem; }
+.persona-goal { font-size: 0.85rem; color: var(--ink-soft); display: flex; gap: 8px; }
+.persona-goal::before { content: '→'; color: var(--accent); }
+.persona-frustration { font-size: 0.85rem; color: var(--ink-soft); display: flex; gap: 8px; }
+.persona-frustration::before { content: '✕'; color: var(--ink-muted); font-size: 0.7rem; margin-top: 2px; }
+
+/* JOURNEY MAP */
+.journey-map {
+  overflow-x: auto; margin: 3rem -2rem;
+}
+.journey-table {
+  min-width: 900px; width: 100%; border-collapse: separate; border-spacing: 0;
+}
+.jt-header {
+  background: var(--ink); color: #fff;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 1rem 1.25rem; text-align: left;
+}
+.jt-header:first-child { border-radius: 12px 0 0 0; }
+.jt-header:last-child { border-radius: 0 12px 0 0; }
+.jt-stage {
+  font-weight: 500; font-size: 0.82rem; padding: 1rem 1.25rem;
+  background: rgba(26,24,20,0.03); vertical-align: top;
+  border-bottom: 1px solid rgba(26,24,20,0.06);
+}
+.jt-cell {
+  padding: 1rem 1.25rem; vertical-align: top;
+  font-size: 0.82rem; color: var(--ink-soft); line-height: 1.6;
+  border-bottom: 1px solid rgba(26,24,20,0.06);
+  border-left: 1px solid rgba(26,24,20,0.06);
+}
+.jt-emotion {
+  padding: 1rem 1.25rem; vertical-align: middle;
+  border-bottom: 1px solid rgba(26,24,20,0.06);
+  border-left: 1px solid rgba(26,24,20,0.06);
+}
+.emotion-face { font-size: 1.2rem; margin-bottom: 4px; }
+.emotion-label { font-size: 0.7rem; color: var(--ink-muted); }
+.pain-tag {
+  display: inline-block; background: #fee2e2; color: #991b1b;
+  font-size: 0.7rem; padding: 2px 8px; border-radius: 4px;
+  margin: 2px 2px 0 0;
+}
+
+/* HMW */
+.hmw-block {
+  background: var(--ink); border-radius: 20px; padding: 4rem;
+  text-align: center; position: relative; overflow: hidden;
+  margin: 3rem 0;
+}
+.hmw-block::before {
+  content: 'HMW'; position: absolute; top: -2rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif); font-size: 12rem; color: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+.hmw-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hmw-question { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.2rem); color: #fff; line-height: 1.3; max-width: 700px; margin: 0 auto; }
+.hmw-question em { color: var(--accent); font-style: italic; }
+
+/* DESIGN PRINCIPLES */
+.principles-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 2rem; }
+.principle-card {
+  padding: 2rem; border-radius: 14px; border: 1px solid rgba(26,24,20,0.08);
+  background: #fff; display: flex; gap: 1.25rem;
+}
+.principle-num {
+  font-family: var(--serif); font-size: 2.5rem; color: rgba(26,24,20,0.08);
+  line-height: 1; flex-shrink: 0; width: 40px;
+}
+.principle-content { flex: 1; }
+.principle-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 4px; }
+.principle-body { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.6; }
+
+/* SCREENS */
+.screens-row {
+  display: flex; gap: 2rem; align-items: flex-start;
+  margin: 3rem 0; overflow-x: auto; padding-bottom: 1rem;
+}
+.screen-item { flex-shrink: 0; width: 200px; }
+.screen-phone {
+  width: 200px; height: 400px;
+  background: #1a1814; border-radius: 28px;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  padding: 24px 14px 18px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(26,24,20,0.2);
+  position: relative;
+}
+.screen-notch {
+  width: 48px; height: 5px; background: rgba(255,255,255,0.06);
+  border-radius: 3px; margin: 0 auto 16px;
+}
+.screen-label { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-muted); text-align: center; margin-top: 1rem; }
+
+/* SCREEN CONTENT STYLES */
+.sc-title { font-family: var(--serif); font-size: 13px; color: #fff; margin-bottom: 14px; }
+.sc-card { background: rgba(200,75,47,0.15); border: 1px solid rgba(200,75,47,0.25); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+.sc-card-label { font-size: 7px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; }
+.sc-card-val { font-family: var(--serif); font-size: 20px; color: #fff; line-height: 1.2; }
+.sc-card-sub { font-size: 7px; color: #c84b2f; }
+.sc-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); border-radius: 7px; padding: 7px 9px; margin-bottom: 5px; }
+.sc-row-txt { font-size: 8px; color: rgba(255,255,255,0.6); }
+.sc-row-val { font-size: 8px; color: rgba(255,255,255,0.85); font-weight: 500; }
+.sc-btn { background: #c84b2f; border-radius: 8px; padding: 8px; text-align: center; font-size: 8px; color: #fff; font-weight: 500; margin-top: 8px; }
+.sc-step { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.sc-step-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 7px; color: #fff; }
+.sc-step-txt { font-size: 8px; color: rgba(255,255,255,0.65); line-height: 1.3; flex: 1; }
+.sc-input { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; padding: 8px 10px; margin-bottom: 6px; }
+.sc-input-label { font-size: 7px; color: rgba(255,255,255,0.35); margin-bottom: 2px; }
+.sc-input-val { font-size: 10px; color: rgba(255,255,255,0.85); }
+.sc-notice { background: rgba(29,110,110,0.2); border: 1px solid rgba(29,110,110,0.4); border-radius: 8px; padding: 9px; }
+.sc-notice-head { font-size: 7px; font-weight: 500; color: #5dcaa5; margin-bottom: 4px; }
+.sc-notice-body { font-size: 7px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+.sc-big-num { font-family: var(--serif); font-size: 28px; color: #fff; text-align: center; padding: 12px 0; }
+.sc-big-label { font-size: 7px; color: rgba(255,255,255,0.35); text-align: center; letter-spacing: 0.06em; text-transform: uppercase; }
+.sc-check { width: 36px; height: 36px; border-radius: 50%; background: rgba(29,110,110,0.3); display: flex; align-items: center; justify-content: center; margin: 10px auto 6px; font-size: 14px; }
+.sc-tag { font-size: 7px; color: #5dcaa5; text-align: center; }
+
+/* OUTCOMES */
+.outcomes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5px; background: rgba(26,24,20,0.1); border-radius: 16px; overflow: hidden; border: 1px solid rgba(26,24,20,0.1); margin: 3rem 0; }
+.outcome-box { background: var(--paper); padding: 2rem; }
+.outcome-num { font-family: var(--serif); font-size: 2.5rem; line-height: 1; color: var(--accent); margin-bottom: 0.5rem; }
+.outcome-label { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.5; }
+
+/* REFLECTION */
+.reflection-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.refl-card {
+  padding: 2rem; border-radius: 14px;
+  background: #fff; border: 1px solid rgba(26,24,20,0.08);
+}
+.refl-title { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.75rem; }
+.refl-body { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.4);
+  padding: 3rem 5rem; display: flex; justify-content: space-between; align-items: center;
+}
+.footer-name { font-family: var(--serif); font-size: 1.2rem; color: #fff; }
+.footer-right { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; }
+
+/* DIVIDER */
+.ruled { border: none; border-top: 1px solid rgba(26,24,20,0.08); margin: 0; }
+
+/* ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(26,24,20,0.15); border-radius: 2px; }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 6rem 2rem 3rem; }
+  .section, .section-sm { padding: 3rem 1.5rem; }
+  .stat-row, .insights-grid, .outcomes-grid, .principles-grid, .reflection-grid { grid-template-columns: 1fr; }
+  .problem-grid, .research-split, .persona-card { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="projects.html" class="nav-logo" style="text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s ease;">
+    <span style="font-size: 1.2rem; margin-bottom: 2px;">&larr;</span> Back to Projects
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#ideation">Ideation</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">UX Case Study · GovTech · FinTech</div>
+    <h1 class="hero-title">Making GST filing <em>human</em> for India's small businesses</h1>
+    <p class="hero-sub">63 million MSME owners in India navigate a tax system designed for accountants, not shopkeepers. This is the story of finding out why — and what a simpler future could look like.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-value">Solo UX Designer</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Timeline</span>
+        <span class="meta-value">6 weeks</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Methods</span>
+        <span class="meta-value">Research · Synthesis · Prototyping</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="mockup-phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <span class="phone-header-txt">GSTR-3B · Nov 2024</span>
+            <span class="phone-header-txt">20 days left</span>
+          </div>
+          <div class="phone-greeting">Namaste, Rahul.<br>You're 80% ready.</div>
+          <div class="phone-card">
+            <div class="phone-card-label">Tax payable this month</div>
+            <div class="phone-card-value">₹4,820</div>
+            <div class="phone-card-sub">↓ ₹340 less than last month</div>
+          </div>
+          <div class="phone-rows">
+            <div class="phone-row">
+              <div class="phone-row-left">
+                <div class="phone-dot" style="background:#5dcaa5"></div>
+                <span class="phone-row-text">Sales invoices added</span>
+              </div>
+              <span class="phone-row-amt">₹1,24,500</span>
+            </div>
+            <div class="phone-row">
+              <div class="phone-row-left">
+                <div class="phone-dot" style="background:#f0d4cc"></div>
+                <span class="phone-row-text">Purchases pending</span>
+              </div>
+              <span class="phone-row-amt" style="color:#c84b2f">3 missing</span>
+            </div>
+            <div class="phone-row">
+              <div class="phone-row-left">
+                <div class="phone-dot" style="background:#b8873a"></div>
+                <span class="phone-row-text">Input tax credit</span>
+              </div>
+              <span class="phone-row-amt">₹1,240</span>
+            </div>
+          </div>
+          <div class="phone-btn">Complete filing →</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-text">GST</div>
+  </div>
+</section>
+
+<hr class="ruled">
+
+<!-- CONTEXT STATS -->
+<section class="section reveal" id="context">
+  <div class="section-tag"><span class="num">00</span> The scale</div>
+  <h2 class="section-title">A problem hiding in plain sight</h2>
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">63<span>M</span></div>
+      <div class="stat-label">MSMEs registered in India — the backbone of the economy</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">₹2<span>K</span></div>
+      <div class="stat-label">Avg. monthly CA fee paid by small shops just to file GST</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">8<span>hrs</span></div>
+      <div class="stat-label">Per month lost to compliance tasks by a typical MSME owner</div>
+    </div>
+  </div>
+</section>
+
+<hr class="ruled">
+
+<!-- PROBLEM -->
+<section class="section-full reveal" id="problem">
+  <div class="section">
+    <div class="problem-grid">
+      <div>
+        <div class="section-tag"><span class="num">01</span> The problem</div>
+        <h2 class="section-title">The portal speaks CA. Not shopkeeper.</h2>
+        <p class="section-body">India's GST portal was built for compliance — not for people. When a kirana store owner in Sangli tries to file their GSTR-3B, they're confronted with terms like "outward taxable supplies", "ITC reversal", and "HSN code" — with no translation, no guidance, and no safety net.</p>
+        <br>
+        <p class="section-body" style="color:var(--ink-muted)">The result? A country of small business owners who've become permanently dependent on chartered accountants for a task they could theoretically do themselves — if only someone designed it for them.</p>
+        <br>
+        <div style="background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding: 1.25rem 1.5rem; margin-top: 1rem;">
+          <p style="font-family:var(--mono); font-size:0.68rem; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px;">Problem statement</p>
+          <p style="font-size:0.95rem; color:var(--ink); line-height:1.7;">Small shop owners in Maharashtra are trying to file GST monthly but rely entirely on CAs because the portal uses jargon they don't understand — resulting in ₹2,000–10,000/month in avoidable fees and chronic anxiety around compliance deadlines.</p>
+        </div>
+      </div>
+      <div>
+        <div class="quote-block">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Mujhe samajh nahi aata yeh IGST aur CGST ka chakkar. Main bas CA ko de deta hoon aur ₹2,500 de deta hoon. Kya karein?</p>
+          <p class="quote-attr" style="font-style:italic; color:rgba(255,255,255,0.5); font-size:0.78rem; margin-bottom:1rem">"I don't understand this IGST and CGST confusion. I just give it to my CA and pay ₹2,500. What to do?"</p>
+          <p class="quote-attr">— Ramesh K., hardware shop owner, Sangli · 14 years in business</p>
+        </div>
+        <ul class="pain-list" style="margin-top:1.5rem">
+          <li class="pain-item">
+            <div class="pain-icon red">🔤</div>
+            <div class="pain-content">
+              <p class="pain-title">Jargon as a wall</p>
+              <p class="pain-desc">Every key term on the portal is a tax concept requiring CA-level knowledge. No plain-language explanations exist anywhere.</p>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-icon gold">📂</div>
+            <div class="pain-content">
+              <p class="pain-title">Record chaos at month-end</p>
+              <p class="pain-desc">Sales data lives across paper registers, WhatsApp screenshots, and phone photos. Month-end becomes a frantic archaeology dig.</p>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-icon teal">😰</div>
+            <div class="pain-content">
+              <p class="pain-title">Fear of getting it wrong</p>
+              <p class="pain-desc">"What if I file incorrectly?" — the fear of notices and penalties keeps owners from even trying to understand the system.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section reveal" id="research">
+  <div class="section-tag"><span class="num">02</span> Research</div>
+  <h2 class="section-title">Eight shop visits. One uncomfortable truth.</h2>
+  <div class="research-split">
+    <div class="research-timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Week 2 · Secondary research</div>
+        <div class="timeline-title">Building domain knowledge first</div>
+        <div class="timeline-body">Before talking to anyone, I used the GST portal myself — attempting a dummy GSTR-3B filing. I got lost within 4 minutes. I then spent a week on: GST.gov.in walkthroughs, Reddit's r/IndiaTax threads, 1-star Play Store reviews of every GST app, and two expert conversations with CAs who handle MSME clients.</div>
+        <div class="timeline-pills">
+          <span class="pill">GST portal self-audit</span>
+          <span class="pill">120+ Reddit threads</span>
+          <span class="pill">2 CA expert interviews</span>
+          <span class="pill">Competitor teardown</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Week 3 · Field research</div>
+        <div class="timeline-title">8 contextual interviews across Sangli</div>
+        <div class="timeline-body">I visited shops in Bhavani Peth market and the industrial area — hardware, textile, medical, kirana, and manufacturing. I interviewed in Marathi and Hindi, at their counters, watching their actual records. I asked to see their physical khatas and phone notes. Three participants showed me their WhatsApp conversations with their CA.</div>
+        <div class="timeline-pills">
+          <span class="pill">8 in-person interviews</span>
+          <span class="pill">45–60 min each</span>
+          <span class="pill">Marathi / Hindi</span>
+          <span class="pill">Contextual observation</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="outline-color:var(--gold); background:var(--gold)"></div>
+        <div class="timeline-phase">Participant mix</div>
+        <div class="timeline-title">Deliberate diversity in sample</div>
+        <div class="timeline-body">I sought variety across: business type (5 sectors), CA dependency (some file alone, most rely on CA), age (28–54), and gender (6 men, 2 women). This let me see how the problem varies — and what stays constant across all segments.</div>
+        <div class="timeline-pills">
+          <span class="pill">5 business sectors</span>
+          <span class="pill">Ages 28–54</span>
+          <span class="pill">Mixed CA dependency</span>
+          <span class="pill">2 women-owned shops</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.5rem">
+      <div style="background:var(--ink);border-radius:16px;padding:2rem;color:#fff">
+        <p style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem">Key finding from expert interviews</p>
+        <p style="font-family:var(--serif);font-size:1.05rem;line-height:1.5;color:rgba(255,255,255,0.85)">"My MSME clients make the same 3 mistakes every month. They don't know what to include in GSTR-1 vs 3B. They forget to add B2C sales. And they never reconcile their purchase records."</p>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:0.75rem">— CA Priya Joshi, handles 40+ MSME clients</p>
+      </div>
+      <div style="background:var(--paper-warm);border-radius:16px;padding:2rem">
+        <p style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem">My biggest surprise</p>
+        <p style="font-size:0.9rem;color:var(--ink-soft);line-height:1.7">I assumed the GST portal UI was the core problem. It's not. The <strong>real problem is daily record-keeping</strong> — or the lack of it. By month-end, every owner is reconstructing their transactions from memory. The portal's complexity is the second wall, not the first.</p>
+      </div>
+      <div style="border:1px solid rgba(26,24,20,0.08);border-radius:16px;padding:2rem;background:#fff">
+        <p style="font-family:var(--mono);font-size:0.65rem;color:var(--ink-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem">Research tools used</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="pill">Miro affinity mapping</span>
+          <span class="pill">Voice recorder</span>
+          <span class="pill">Physical khata photos</span>
+          <span class="pill">Figma journey map</span>
+          <span class="pill">Discussion guide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY MAP -->
+<section class="section-full reveal">
+  <div class="section">
+    <div class="section-tag"><span class="num">02b</span> User journey</div>
+    <h2 class="section-title">Where the experience breaks down</h2>
+    <div class="journey-map">
+      <table class="journey-table">
+        <tr>
+          <th class="jt-header" style="width:130px">Stage</th>
+          <th class="jt-header">What they do</th>
+          <th class="jt-header">What they think</th>
+          <th class="jt-header">Pain points</th>
+          <th class="jt-header" style="width:100px">Emotion</th>
+        </tr>
+        <tr>
+          <td class="jt-stage">Daily trading</td>
+          <td class="jt-cell">Make sales, issue handwritten bills or WhatsApp receipts. Buy goods from suppliers.</td>
+          <td class="jt-cell">"I'll sort the records later." No consistent system for capturing transactions.</td>
+          <td class="jt-cell"><span class="pain-tag">No daily habit</span> <span class="pain-tag">Mixed formats</span></td>
+          <td class="jt-emotion"><div class="emotion-face">😐</div><div class="emotion-label">Neutral</div></td>
+        </tr>
+        <tr>
+          <td class="jt-stage">Month-end scramble</td>
+          <td class="jt-cell">Collect paper bills, WhatsApp photos, verbal memories. Try to total up sales and purchases.</td>
+          <td class="jt-cell">"Where is that invoice from the 12th?" Panic sets in around the 15th of the month.</td>
+          <td class="jt-cell"><span class="pain-tag">Missing records</span> <span class="pain-tag">Hours lost</span> <span class="pain-tag">Guesswork</span></td>
+          <td class="jt-emotion"><div class="emotion-face">😰</div><div class="emotion-label">Anxious</div></td>
+        </tr>
+        <tr>
+          <td class="jt-stage">CA handoff</td>
+          <td class="jt-cell">WhatsApp a pile of photos, numbers, and notes to their CA. Wait for a call back.</td>
+          <td class="jt-cell">"I hope he understood what I sent." "What if I missed something?" Feeling of helplessness.</td>
+          <td class="jt-cell"><span class="pain-tag">₹2,000–10,000 fee</span> <span class="pain-tag">3–5 day wait</span></td>
+          <td class="jt-emotion"><div class="emotion-face">😔</div><div class="emotion-label">Resigned</div></td>
+        </tr>
+        <tr>
+          <td class="jt-stage">Portal filing</td>
+          <td class="jt-cell">CA logs in and files. Owner doesn't see the portal at all. Signs off on the tax figure.</td>
+          <td class="jt-cell">"I don't even know what they filed." Zero understanding of what was submitted in their name.</td>
+          <td class="jt-cell"><span class="pain-tag">Zero transparency</span> <span class="pain-tag">Total CA dependency</span></td>
+          <td class="jt-emotion"><div class="emotion-face">😶</div><div class="emotion-label">Excluded</div></td>
+        </tr>
+        <tr>
+          <td class="jt-stage">Payment & done</td>
+          <td class="jt-cell">Pays tax amount + CA fee. Gets confirmation SMS. Goes back to running the shop.</td>
+          <td class="jt-cell">"Done for another month." No learning, no improvement. Same cycle repeats.</td>
+          <td class="jt-cell"><span class="pain-tag">No skill built</span> <span class="pain-tag">Permanent loop</span></td>
+          <td class="jt-emotion"><div class="emotion-face">😮‍💨</div><div class="emotion-label">Relief / dread</div></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section reveal" id="insights">
+  <div class="section-tag"><span class="num">03</span> Synthesis</div>
+  <h2 class="section-title">Three insights that changed the design direction</h2>
+  <p class="section-body">After affinity mapping 200+ observations and quotes, three patterns emerged that fundamentally shifted what I thought the solution should be.</p>
+  <div class="insights-grid">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <div class="insight-tag tag-red">Insight · Record-keeping</div>
+      <div class="insight-title">The filing problem starts on day 1, not day 20</div>
+      <div class="insight-body">6 of 8 participants had no consistent record of their daily sales. They were reconstructing a month of transactions from fragmented memory at month-end. The portal's complexity is wall #2 — this is wall #1.</div>
+      <div class="insight-quote">"Main roz sochta hoon likhta hoon, par shop band hoti hai toh thak gaya hoon." — Ramesh, hardware shop</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <div class="insight-tag tag-gold">Insight · Trust & Fear</div>
+      <div class="insight-title">The CA isn't a service — it's an emotional safety net</div>
+      <div class="insight-body">Owners don't use CAs because filing is hard. They use CAs because they're terrified of filing incorrectly and getting a government notice. Better UI alone won't solve this — the design must build confidence and show error forgiveness.</div>
+      <div class="insight-quote">"Notice aaya toh main kya karunga? CA hai toh tension nahi." — Sunita, textile shop</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <div class="insight-tag tag-teal">Insight · Language</div>
+      <div class="insight-title">Tax jargon isn't a UI problem — it's a language mismatch</div>
+      <div class="insight-body">Words like "outward supply" and "ITC reversal" aren't just confusing labels — they represent a conceptual model that shopkeepers don't have. The solution must translate concepts, not just rename buttons.</div>
+      <div class="insight-quote">"IGST matlab kya? Main Marathi medium se padha hoon." — Vijay, medical shop</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONA -->
+<section class="section-full reveal">
+  <div class="section">
+    <div class="section-tag"><span class="num">03b</span> Primary persona</div>
+    <h2 class="section-title">Meet Rahul Pawar</h2>
+    <div class="persona-card" style="margin-top:2rem">
+      <div class="persona-left">
+        <div class="persona-avatar">RP</div>
+        <div>
+          <div class="persona-name">Rahul Pawar</div>
+          <div class="persona-role">Hardware shop owner · Sangli, Maharashtra</div>
+        </div>
+        <div class="persona-attrs">
+          <div>
+            <div class="persona-attr-label">Age</div>
+            <div class="persona-attr-value">38 years old</div>
+          </div>
+          <div>
+            <div class="persona-attr-label">Business size</div>
+            <div class="persona-attr-value">Sole proprietor, 2 helpers</div>
+          </div>
+          <div>
+            <div class="persona-attr-label">Annual turnover</div>
+            <div class="persona-attr-value">~₹55 lakh</div>
+          </div>
+          <div>
+            <div class="persona-attr-label">Tech comfort</div>
+            <div class="persona-attr-value">WhatsApp, UPI, basic smartphone</div>
+          </div>
+          <div>
+            <div class="persona-attr-label">CA dependency</div>
+            <div class="persona-attr-value">100% — never filed independently</div>
+          </div>
+        </div>
+        <div class="persona-quote">"I run my shop well. But GST? That's not my area. I just don't want a notice."</div>
+      </div>
+      <div class="persona-right">
+        <div>
+          <div class="persona-section-title">Current GST experience (each month)</div>
+          <div class="persona-journey">
+            <div class="journey-step">
+              <div class="journey-step-dot" style="background:#e2e8f0"></div>
+              <div class="journey-step-text">Sells ₹4–6L/month. Keeps some paper records, forgets to log many transactions.</div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-dot" style="background:#fbbf24"></div>
+              <div class="journey-step-text">Around the 15th — scrambles to collect all invoices from the previous month.</div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-dot" style="background:#f87171"></div>
+              <div class="journey-step-text">Sends a WhatsApp dump of photos and numbers to his CA. Pays ₹2,500/month.</div>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-dot" style="background:#6ee7b7"></div>
+              <div class="journey-step-text">CA files. Rahul receives the tax amount to pay. He pays without fully understanding the breakdown.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="persona-section-title">Goals</div>
+          <div class="persona-goals">
+            <div class="persona-goal">Understand his own tax liability without needing to call his CA</div>
+            <div class="persona-goal">Never receive a GST notice or penalty</div>
+            <div class="persona-goal">Reduce the chaos of month-end record collection</div>
+            <div class="persona-goal">Feel in control of his business finances</div>
+          </div>
+        </div>
+        <div>
+          <div class="persona-section-title">Frustrations</div>
+          <div class="persona-goals">
+            <div class="persona-frustration">Portal language makes him feel uneducated and excluded</div>
+            <div class="persona-frustration">Pays ₹30,000/year to a CA for what feels like a monthly form</div>
+            <div class="persona-frustration">Has no idea what's been filed in his name for the past 5 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HMW -->
+<section class="section reveal">
+  <div class="hmw-block">
+    <div class="hmw-tag">Design opportunity · How might we</div>
+    <p class="hmw-question">How might we help MSME owners build a <em>daily record-keeping habit</em> so natural that GST filing becomes a 10-minute summary — not a monthly crisis?</p>
+  </div>
+</section>
+
+<!-- IDEATION -->
+<section class="section-full reveal" id="ideation">
+  <div class="section">
+    <div class="section-tag"><span class="num">04a</span> Ideation</div>
+    <h2 class="section-title">Three concepts. One chosen. Here's why.</h2>
+    <p class="section-body" style="margin-bottom:2.5rem">Jumping straight to the "obvious" solution is the most common design mistake. I sketched three genuinely different directions — each solving the problem from a different angle — before picking one.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+
+      <div style="border-radius:16px;border:1px solid rgba(26,24,20,0.08);background:#fff;overflow:hidden">
+        <div style="background:var(--accent);padding:1.25rem 1.5rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.7);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Concept A</div>
+          <div style="font-family:var(--serif);font-size:1.2rem;color:#fff">Step-by-step wizard</div>
+        </div>
+        <div style="padding:1.5rem">
+          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1rem">A guided 5-step wizard walks owners through each filing section in sequence, replacing all jargon with plain-language questions. "How much did you sell this month?" replaces "Enter outward taxable supply."</p>
+          <div style="background:var(--teal-soft);border-radius:8px;padding:0.75rem 1rem;margin-bottom:8px">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Why it works</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">Reduces decision fatigue. Familiar to anyone who's used an online form. Builds confidence by breaking a complex task into small pieces.</p>
+          </div>
+          <div style="background:#FEE2E2;border-radius:8px;padding:0.75rem 1rem">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:#991B1B;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Why I rejected it</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">It still requires monthly data entry in one session. The root problem — chaotic records — is unsolved. Users still face a stressful "month-end dump" before using the wizard.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-radius:16px;border:2px solid var(--accent);background:#fff;overflow:hidden;position:relative">
+        <div style="position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">Chosen ✓</div>
+        <div style="background:var(--ink);padding:1.25rem 1.5rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Concept B</div>
+          <div style="font-family:var(--serif);font-size:1.2rem;color:#fff">Daily habit tracker</div>
+        </div>
+        <div style="padding:1.5rem">
+          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1rem">30-second daily sale entry — as simple as adding a UPI transaction. Records accumulate through the month. By the 20th, filing is just a review and confirm, not a reconstruction of 30 days of memory.</p>
+          <div style="background:var(--teal-soft);border-radius:8px;padding:0.75rem 1rem;margin-bottom:8px">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Why it won</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">Attacks the root cause — missing records — not just the symptom. Transforms GST from a monthly crisis into a daily micro-habit. Each entry feels like logging a sale, not doing taxes.</p>
+          </div>
+          <div style="background:var(--accent-soft);border-radius:8px;padding:0.75rem 1rem">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Research backing</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">6 of 8 interviewees said month-end scramble was their biggest pain. This directly eliminates that. Insight #1 pointed here explicitly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-radius:16px;border:1px solid rgba(26,24,20,0.08);background:#fff;overflow:hidden">
+        <div style="background:var(--gold);padding:1.25rem 1.5rem">
+          <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.7);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">Concept C</div>
+          <div style="font-family:var(--serif);font-size:1.2rem;color:#fff">WhatsApp-native input</div>
+        </div>
+        <div style="padding:1.5rem">
+          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1rem">A WhatsApp chatbot that accepts photos of bills and voice messages in Marathi. An AI extracts amounts, categorises items, and builds the filing automatically — no UI to learn at all.</p>
+          <div style="background:var(--teal-soft);border-radius:8px;padding:0.75rem 1rem;margin-bottom:8px">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Why it's exciting</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">Zero learning curve — everyone already knows WhatsApp. Voice in Marathi removes literacy barriers entirely. Captures records in the most natural moment.</p>
+          </div>
+          <div style="background:#FEE2E2;border-radius:8px;padding:0.75rem 1rem">
+            <p style="font-family:var(--mono);font-size:0.65rem;color:#991B1B;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Why I parked it</p>
+            <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.5">OCR accuracy on hand-written bills is unreliable. Errors in AI extraction could cause wrong filings — a trust-breaking failure in a compliance context. This is a V2 concept, not V1.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section class="section-full reveal" id="design">
+  <div class="section">
+    <div class="section-tag"><span class="num">04b</span> Design</div>
+    <h2 class="section-title">Designing TaxSaral — GST the shopkeeper's way</h2>
+    <p class="section-body">The name means "Tax Made Simple" in Hindi. Concept B — the daily habit tracker — was taken to high-fidelity, guided by four non-negotiable design principles.</p>
+
+    <div class="principles-grid" style="margin-top:3rem">
+      <div class="principle-card">
+        <div class="principle-num">1</div>
+        <div class="principle-content">
+          <div class="principle-title">Plain language first</div>
+          <div class="principle-body">"Aapne is mahine kitna becha?" instead of "Enter outward taxable supply." If a CA would say it, we rewrite it.</div>
+        </div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">2</div>
+        <div class="principle-content">
+          <div class="principle-title">Daily capture beats monthly chaos</div>
+          <div class="principle-body">A 30-second daily log replaces the month-end scramble. Feels like WhatsApp, not accounting software.</div>
+        </div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">3</div>
+        <div class="principle-content">
+          <div class="principle-title">Trust through transparency</div>
+          <div class="principle-body">Show owners exactly what will be filed before they confirm. Remove the black box that makes them dependent on CAs.</div>
+        </div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">4</div>
+        <div class="principle-content">
+          <div class="principle-title">Forgiveness over perfection</div>
+          <div class="principle-body">Corrections should be easy, not scary. The system guides recovery from mistakes — it doesn't punish them.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="section reveal">
+  <div class="section-tag"><span class="num">04c</span> Key screens</div>
+  <h2 class="section-title">Five flows that define the experience</h2>
+  <div class="screens-row">
+    <!-- Screen 1: Dashboard -->
+    <div class="screen-item">
+      <div class="screen-phone">
+        <div class="screen-notch"></div>
+        <div class="sc-title">Namaste, Rahul 👋</div>
+        <div class="sc-card">
+          <div class="sc-card-label">Tax this month</div>
+          <div class="sc-card-val">₹4,820</div>
+          <div class="sc-card-sub">Filing due in 8 days</div>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Sales recorded</span>
+          <span class="sc-row-val" style="color:#5dcaa5">₹1,24,500</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Purchases</span>
+          <span class="sc-row-val">₹68,200</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Tax savings (ITC)</span>
+          <span class="sc-row-val" style="color:#b8873a">₹1,240</span>
+        </div>
+        <div class="sc-btn">Add today's sales →</div>
+      </div>
+      <div class="screen-label">Dashboard</div>
+    </div>
+
+    <!-- Screen 2: Quick entry -->
+    <div class="screen-item">
+      <div class="screen-phone">
+        <div class="screen-notch"></div>
+        <div class="sc-title">Aaj ki bikri</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.4);margin-bottom:10px">Today's sales · Nov 18</div>
+        <div class="sc-step">
+          <div class="sc-step-dot" style="background:#c84b2f">1</div>
+          <div class="sc-step-txt">Kitna becha? (How much did you sell?)</div>
+        </div>
+        <div style="background:rgba(200,75,47,0.1);border:1px solid rgba(200,75,47,0.3);border-radius:8px;padding:10px;margin-bottom:8px;text-align:center">
+          <div style="font-family:'DM Serif Display',serif;font-size:26px;color:#fff">₹ 8,500</div>
+        </div>
+        <div class="sc-step">
+          <div class="sc-step-dot" style="background:rgba(255,255,255,0.15)">2</div>
+          <div class="sc-step-txt">GST rate? (Apne maal ka)</div>
+        </div>
+        <div style="display:flex;gap:5px;margin-bottom:8px">
+          <div style="flex:1;background:rgba(200,75,47,0.2);border:1px solid rgba(200,75,47,0.5);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:#fff">5%</div>
+          <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">12%</div>
+          <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">18%</div>
+        </div>
+        <div class="sc-btn">Save · ₹425 tax →</div>
+      </div>
+      <div class="screen-label">Daily entry</div>
+    </div>
+
+    <!-- Screen 3: Filing preview -->
+    <div class="screen-item">
+      <div class="screen-phone">
+        <div class="screen-notch"></div>
+        <div class="sc-title">Filing preview</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.4);margin-bottom:10px">Check before you submit</div>
+        <div class="sc-input">
+          <div class="sc-input-label">Total sales (November)</div>
+          <div class="sc-input-val">₹1,24,500</div>
+        </div>
+        <div class="sc-input">
+          <div class="sc-input-label">GST collected from customers</div>
+          <div class="sc-input-val">₹6,060</div>
+        </div>
+        <div class="sc-input">
+          <div class="sc-input-label">Tax you can save (on purchases)</div>
+          <div class="sc-input-val" style="color:#5dcaa5">- ₹1,240</div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);margin:8px 0;padding-top:8px">
+          <div class="sc-input-label">You need to pay</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:20px;color:#fff">₹4,820</div>
+        </div>
+        <div class="sc-btn">Submit to GST portal →</div>
+      </div>
+      <div class="screen-label">Filing preview</div>
+    </div>
+
+    <!-- Screen 4: CA mode -->
+    <div class="screen-item">
+      <div class="screen-phone">
+        <div class="screen-notch"></div>
+        <div class="sc-title">CA review mode</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.4);margin-bottom:10px">Share with your CA before filing</div>
+        <div class="sc-notice">
+          <div class="sc-notice-head">✓ CA Priya has reviewed</div>
+          <div class="sc-notice-body">All records look correct. She suggests adding 2 missing purchase invoices from Nov 3.</div>
+        </div>
+        <div style="height:8px"></div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Missing invoices</span>
+          <span class="sc-row-val" style="color:#c84b2f">2 items</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">CA review status</span>
+          <span class="sc-row-val" style="color:#5dcaa5">Approved</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">CA fee this month</span>
+          <span class="sc-row-val">₹500 (reduced)</span>
+        </div>
+        <div class="sc-btn">Add missing items →</div>
+      </div>
+      <div class="screen-label">CA collaboration</div>
+    </div>
+
+    <!-- Screen 5: Confirmation -->
+    <div class="screen-item">
+      <div class="screen-phone">
+        <div class="screen-notch"></div>
+        <div class="sc-title">Filed successfully</div>
+        <div class="sc-check">✓</div>
+        <div class="sc-big-num">₹4,820</div>
+        <div class="sc-big-label">Paid to government</div>
+        <div style="height:10px"></div>
+        <div class="sc-tag">GSTR-3B · November 2024</div>
+        <div style="height:8px"></div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Filed on</span>
+          <span class="sc-row-val">18 Nov 2024</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Acknowledgement no.</span>
+          <span class="sc-row-val">AA2411...</span>
+        </div>
+        <div class="sc-row">
+          <span class="sc-row-txt">Next filing due</span>
+          <span class="sc-row-val">20 Dec 2024</span>
+        </div>
+        <div class="sc-btn" style="background:rgba(29,110,110,0.4);border:1px solid rgba(29,110,110,0.5)">Download receipt</div>
+      </div>
+      <div class="screen-label">Confirmation</div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER ITERATION -->
+<section class="section-full reveal">
+  <div class="section">
+    <div class="section-tag"><span class="num">04d</span> Iteration</div>
+    <h2 class="section-title">What testing broke — and how I fixed it</h2>
+    <p class="section-body" style="margin-bottom:2.5rem">Round 1 usability testing with 3 participants surfaced 3 critical failures. Here's the before/after for each. These changes happened before round 2 testing.</p>
+
+    <div style="display:flex;flex-direction:column;gap:2rem">
+
+      <!-- Issue 1 -->
+      <div style="border-radius:16px;border:1px solid rgba(26,24,20,0.08);background:#fff;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+          <div style="padding:2rem;border-right:1px solid rgba(26,24,20,0.08)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#FEE2E2;color:#991B1B;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">Before · Issue</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">The GST rate picker confused everyone</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">The first screen asked users to select a GST rate (5%, 12%, 18%, 28%) before entering their sale amount. All 3 participants stopped and said "I don't know which rate my items are." Two tried to go back. One gave up.</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:var(--paper);border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"Rate toh CA jaanta hai. Mujhe kaise pata?" — Participant 2</div>
+          </div>
+          <div style="padding:2rem;background:var(--paper)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#D1FAE5;color:#065F46;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">After · Fix</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">Rate picker moved to onboarding, pre-filled by product category</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">During setup, the app asks "What do you sell?" and selects a category (hardware, medical, textile, etc.). The correct GST rate is pre-filled automatically. Users can override it, but 90% never need to. Daily entry no longer asks for a rate.</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:#fff;border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"Arre, automatically hua? Theek hai!" — same participant, round 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Issue 2 -->
+      <div style="border-radius:16px;border:1px solid rgba(26,24,20,0.08);background:#fff;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+          <div style="padding:2rem;border-right:1px solid rgba(26,24,20,0.08)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#FEE2E2;color:#991B1B;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">Before · Issue</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">"Input Tax Credit" label caused blank stares</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">The dashboard showed a row labelled "Input Tax Credit: ₹1,240" in green. All 3 participants ignored it or didn't know what it meant. One thought it was a mistake. None understood it meant they'd pay ₹1,240 less.</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:var(--paper);border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"Yeh ITC kya hota hai? Bank ka kuch hai kya?" — Participant 1</div>
+          </div>
+          <div style="padding:2rem;background:var(--paper)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#D1FAE5;color:#065F46;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">After · Fix</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">Renamed to "Tax bachaya" with a plain explanation</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">Label changed to "Tax bachaya (purchases)" — "Tax saved on purchases." A tap opens a tooltip: "When you buy goods from registered suppliers, the GST you paid them reduces your tax bill." Round 2: all 3 immediately understood the benefit.</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:#fff;border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"Oh! Matlab mera paisa bachta hai? Yeh toh acchi baat hai!" — Participant 3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Issue 3 -->
+      <div style="border-radius:16px;border:1px solid rgba(26,24,20,0.08);background:#fff;overflow:hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+          <div style="padding:2rem;border-right:1px solid rgba(26,24,20,0.08)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#FEE2E2;color:#991B1B;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">Before · Issue</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">The "Submit to GST portal" button triggered abandonment</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">2 of 3 participants hesitated for over 30 seconds at the final submit button. One said "Ek baar submit kiya toh wapas nahi hoga" — afraid of an irreversible action with no way to verify what was being sent.</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:var(--paper);border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"Agar galat hua toh? Notice aayega?" — Participant 2</div>
+          </div>
+          <div style="padding:2rem;background:var(--paper)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="background:#D1FAE5;color:#065F46;font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px">After · Fix</div>
+            </div>
+            <p style="font-family:var(--serif);font-size:1.05rem;margin-bottom:0.75rem">Added a "check" step + reassurance copy before submit</p>
+            <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7">A new review screen before final submission shows a plain-language summary: "Aap ₹4,820 government ko bhejoge. Yeh amount sahi hai?" with an edit option. Submit button now says "Confirm & file" with the note: "You can revise this within 30 days if needed."</p>
+            <div style="margin-top:1rem;padding:0.75rem 1rem;background:#fff;border-radius:8px;font-size:0.8rem;color:var(--ink-muted);font-style:italic">"30 din mein badal sakte hai? Toh theek hai, kar dete hai." — Participant 2, round 2</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section-full reveal" id="outcomes">
+  <div class="section">
+    <div class="section-tag"><span class="num">05</span> Outcomes</div>
+    <h2 class="section-title">What testing revealed</h2>
+    <p class="section-body">5 of the original 8 interview participants tested the prototype over two rounds. These are the findings from task-based usability testing.</p>
+    <div class="outcomes-grid">
+      <div class="outcome-box">
+        <div class="outcome-num">80%</div>
+        <div class="outcome-label">Task completion rate on daily entry flow (up from estimated 20% on GST portal)</div>
+      </div>
+      <div class="outcome-box">
+        <div class="outcome-num">4.2<span style="font-size:1.5rem">/5</span></div>
+        <div class="outcome-label">Avg. confidence score for filing without CA after seeing the prototype</div>
+      </div>
+      <div class="outcome-box">
+        <div class="outcome-num">3</div>
+        <div class="outcome-label">Critical usability issues found in round 1 that were fixed before round 2</div>
+      </div>
+      <div class="outcome-box">
+        <div class="outcome-num">₹0</div>
+        <div class="outcome-label">What 3 of 5 participants said they'd be willing to pay a CA if this app existed</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem">
+      <div style="background:var(--ink);border-radius:16px;padding:2.5rem;color:#fff">
+        <p style="font-family:var(--mono);font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem">Most powerful testing moment</p>
+        <p style="font-family:var(--serif);font-size:1.2rem;line-height:1.5">"Arre — yeh toh main khud kar sakta hoon! Ek button mein sab ho jaata hai. CA ko kyun deta tha main itne paise?"</p>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.75rem;font-style:italic">"Oh wow — I can do this myself! Everything happens in one button. Why was I giving so much money to a CA?" — Vijay, during round 2 test</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="section reveal">
+  <div class="section-tag"><span class="num">06</span> Reflection</div>
+  <h2 class="section-title">What I'd do differently — and what comes next</h2>
+  <div class="reflection-grid">
+    <div class="refl-card">
+      <div style="width:36px;height:36px;background:var(--accent-soft);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1rem">🔄</div>
+      <div class="refl-title">What I'd do differently</div>
+      <div class="refl-body">I would test the daily entry habit over 2 weeks with real transactions — not a single session prototype. Habit formation can't be validated in 45 minutes. I'd also recruit a participant who had received a GST notice to understand the recovery experience.</div>
+    </div>
+    <div class="refl-card">
+      <div style="width:36px;height:36px;background:var(--gold-soft);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1rem">💡</div>
+      <div class="refl-title">Biggest assumption disproved</div>
+      <div class="refl-body">I assumed users would resist paying for the app if they already paid a CA. The opposite was true — they were angry about CA fees once they realized the task could be simpler. Willingness to pay for the right tool was higher than expected.</div>
+    </div>
+    <div class="refl-card">
+      <div style="width:36px;height:36px;background:var(--teal-soft);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1rem">🔭</div>
+      <div class="refl-title">What I'd explore next</div>
+      <div class="refl-body">Voice input in Marathi and Hindi for sale entry (for less literate users), WhatsApp integration for automatic invoice capture, and a "CA lite" tier where a human reviews but the owner does most of the work independently.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Case Study — TaxSaral</div>
+  <div class="footer-right">UX Research · Product Design · GovTech · 2024</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
